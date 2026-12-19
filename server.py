@@ -10,6 +10,7 @@ Details come in the asked language when myScheme has it, otherwise in English.
 Run:  python server.py        then open http://127.0.0.1:8765
 """
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -18,7 +19,10 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-PORT = 8765
+# On a host such as Render, PORT is given and the server must listen on all addresses.
+# On your own computer it stays at http://127.0.0.1:8765.
+PORT = int(os.environ.get("PORT", 8765))
+HOST = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
 CACHE_SECONDS = 600
 API = "https://www.myscheme.gov.in/api/apisetu/search/schemes"
 
@@ -184,5 +188,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     handler = lambda *a, **k: Handler(*a, directory=str(Path(__file__).parent), **k)
-    print(f"Portal running at http://127.0.0.1:{PORT}")
-    ThreadingHTTPServer(("127.0.0.1", PORT), handler).serve_forever()
+    print(f"Portal running at http://{HOST}:{PORT}", flush=True)
+    ThreadingHTTPServer((HOST, PORT), handler).serve_forever()
