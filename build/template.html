@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL interview roadmap</title>
+<meta name="claude:search" content="A colourful, beginner-friendly SQL and database interview course with 17 modules. Each lesson explains one idea in plain English with an everyday comparison and a real query you can edit and run in the page; each module adds practice questions with automatic answer checking, tricky predict-the-output interview questions and a cheat sheet. Includes a flashcard revision quiz, bookmarks, a study streak and progress tracking. Like an online course syllabus with a built-in SQL playground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly coach; plain words, lively colour, every screen useful.
+   IDEA: a colour-coded course book: each module has its own colour, like tabs in a school binder.
+   PICTURE: home shows a mosaic of 17 coloured tiles that fill up as you learn; each module opens with its colour band.
+   COLOUR and TYPE: ink #15121f, white and soft lilac-grey grounds, one vivid colour per module; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: dark top bar, module sidebar (chip row on phones), module page with Lessons / Practice / Tricky tabs. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5fb,#100e18);--ink:light-dark(#15121f,#ecebf5);--mute:light-dark(#5e5a70,#a7a3bd);--card:light-dark(#fff,#1a1726);--line:light-dark(#e4e1ef,#2c2840);--soft:light-dark(#efedf7,#221f31);--ok:#16b877;--c:#7c6cff;--cs:color-mix(in srgb,var(--c) 16%,var(--card));--cd:color-mix(in srgb,var(--c) 62%,var(--ink))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+code{font:500 .88em "JetBrains Mono",monospace;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+button{font:500 15px Inter,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a{color:var(--cd)}
+.btn{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font:600 14.5px Inter;white-space:nowrap}
+.btn:hover{border-color:var(--c)}
+.btn.pri{background:var(--c);border-color:var(--c);color:#15121f}
+.btn.ink{background:#15121f;border-color:#15121f;color:#fff}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13.5px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:#15121f;color:#fff;display:flex;gap:12px;align-items:center;padding:10px max(2vw,14px);flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font:700 18px "Space Grotesk";color:#fff;text-decoration:none;white-space:nowrap}
+.logo{display:grid;grid-template-columns:repeat(3,8px);gap:2px}.logo i{width:8px;height:8px;border-radius:2px}
+.top input{flex:1 1 200px;max-width:420px;font:16px Inter;padding:9px 14px;border:1px solid #3a3550;border-radius:11px;background:#221e33;color:#fff;min-height:42px;margin-left:auto}
+.top input::placeholder{color:#a9a4c4}
+.chip{font:600 13.5px Inter;background:#2a2540;color:#fff;padding:8px 12px;border-radius:20px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:#ffd166}
+.top .btn{background:#ffd166;border-color:#ffd166;color:#15121f}
+/* shell */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr)}
+.side{background:var(--card);border-right:1px solid var(--line);padding:14px 10px 40px;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+.side .lbl{font-size:12.5px;font-weight:600;color:var(--mute);margin:16px 10px 6px}
+.nav{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:11px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3}
+.nav:hover{background:var(--soft)}.nav.on{background:var(--cs);font-weight:600}
+.dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 13px "Space Grotesk";background:var(--c);color:#15121f;position:relative;overflow:hidden}
+.dot.ghost{background:var(--soft);color:var(--ink)}
+.k{font-size:12px;color:var(--mute);white-space:nowrap}
+main{padding:26px clamp(16px,4vw,48px) 90px;max-width:1040px;width:100%}
+/* home */
+.hero{background:#15121f;color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,46px)}.hero p{font-size:17px;margin:12px 0 18px;color:#d6d3e6;max-width:48ch}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.hero .btn{border-color:#3a3550;background:#221e33;color:#fff}.hero .btn.go{background:#ffd166;border-color:#ffd166;color:#15121f}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+.tile{position:relative;aspect-ratio:1.15;border-radius:12px;overflow:hidden;text-decoration:none;color:#15121f;background:color-mix(in srgb,var(--c) 30%,#15121f);padding:8px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .fill{position:absolute;left:0;right:0;bottom:0;background:var(--c);transition:height .5s}
+.tile b,.tile small{position:relative;z-index:1}.tile b{font:700 20px "Space Grotesk"}
+.tile small{font:600 11px/1.2 Inter;color:#15121f}
+.tile.low b,.tile.low small{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:700 30px/1.1 "Space Grotesk"}.stat span{font-size:13.5px;color:var(--mute)}
+h2.sec{font-size:24px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mc{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px var(--c)}
+.mc .hd{background:var(--c);color:#15121f;padding:12px 14px}.mc .hd small{font:600 12px Inter}.mc .hd h3{font-size:18px;margin-top:2px}
+.mc .bd{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}.mc p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.bar{height:7px;background:var(--soft);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:7px;transition:width .4s}
+.mc .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);gap:8px}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.howto div{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.howto b{display:block;font:700 16px "Space Grotesk";margin-bottom:3px}.howto p{margin:0;font-size:14px;color:var(--mute)}
+.howto i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c);font:700 13px "Space Grotesk";font-style:normal;margin-bottom:8px;color:#15121f}
+/* module */
+.band{background:var(--c);color:#15121f;border-radius:22px;padding:clamp(20px,3.4vw,34px);position:relative;overflow:hidden}
+.band small{font:600 13px Inter}.band h1{font-size:clamp(30px,4.4vw,44px);margin:4px 0 6px}.band p{margin:0;font-size:16.5px;max-width:60ch}
+.band .big{position:absolute;right:-10px;bottom:-40px;font:700 180px/1 "Space Grotesk";opacity:.14;pointer-events:none}
+.band .mp{display:flex;gap:12px;align-items:center;margin-top:16px;font:600 14px Inter;max-width:520px}.band .bar{flex:1;background:#15121f22}.band .bar i{background:#15121f}
+.why{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0 6px}
+.why b{white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:14px 0 18px;position:sticky;top:62px;background:var(--bg);z-index:6;padding:8px 0;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--card);padding:0 16px;font:600 15px Inter;color:var(--mute);border-radius:30px;min-height:44px;white-space:nowrap}
+.tab[aria-selected=true]{color:#15121f;background:var(--c);border-color:var(--c)}
+.tab span{font-weight:600;font-size:12px;background:#15121f14;border-radius:20px;padding:2px 8px;margin-left:6px}
+.intro{color:var(--mute);font-size:15px;margin:0 0 14px}
+/* cards */
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;scroll-margin-top:130px;transition:border-color .2s}
+.card.open{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.ch{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 14px 14px 16px;cursor:pointer}
+.tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;margin-top:1px}
+.tick svg{opacity:0;transition:opacity .15s}.tick:hover{border-color:var(--ok)}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true] svg{opacity:1}
+.ch h3{font-size:18px;line-height:1.3}.ch .s{margin:3px 0 0;color:var(--mute);font-size:15px}
+.done .ch h3{color:var(--mute)}
+.cr{display:flex;gap:2px;align-items:center}
+.star{background:none;border:0;padding:6px;border-radius:8px;color:var(--mute);min-width:36px;min-height:36px}
+.star[aria-pressed=true]{color:#f5a300}.star:hover{background:var(--soft)}
+.chev{transition:transform .2s;color:var(--mute);margin-top:6px}.card.open .chev{transform:rotate(180deg)}
+.cb{padding:0 18px 18px 68px}
+.cb>p{margin:0 0 12px}
+.ana{background:var(--cs);padding:11px 15px;border-radius:12px;margin:0 0 14px;font-size:15.5px}
+.ana b,.tipb b{display:block;font:700 12.5px Inter;color:var(--cd);margin-bottom:2px}
+.tipb{background:light-dark(#fff4d1,#2e2710);color:light-dark(#5b4300,#f3d98a);border-radius:12px;padding:11px 15px;margin:14px 0 0;font-size:15px}.tipb b{color:inherit}
+.note{font-size:15px;color:var(--mute);margin:10px 0 0}
+.ex{border-radius:14px;overflow:hidden;border:1px solid #2a2540;margin:4px 0 0}
+.exh{display:flex;align-items:center;gap:8px;background:#221e33;color:#c9c5e0;padding:6px 8px 6px 14px;font:500 13px Inter;flex-wrap:wrap}
+.exh span{margin-right:auto}
+.exh button{background:#332e4a;border:0;color:#fff;border-radius:8px;padding:0 10px;min-height:32px;font-size:13px}
+.exh button:hover{background:#463f66}
+pre.code{margin:0;background:#15121f;color:#ece9ff;padding:14px 16px;font:14px/1.55 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+.kw{color:#7ee0ff;font-weight:500}.fn{color:#ffb86b}.st{color:#a8f08a}.nu{color:#ff8fb8}.cm{color:#8a85a6;font-style:italic}
+.res{background:var(--card);padding:10px 12px 12px;border-top:1px solid var(--line)}
+.resh{font:600 12.5px Inter;color:var(--mute);margin:0 0 6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:auto;min-width:50%}
+th,td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nul{color:var(--mute);font-style:italic;font-size:12.5px}
+.err{background:light-dark(#fff0f2,#2b1219);color:light-dark(#b0123a,#ff9db3);border-radius:10px;padding:8px 12px;font:13.5px "JetBrains Mono",monospace}
+.okm{background:light-dark(#dcf7ea,#0f2b20);color:light-dark(#08744a,#6be3ac);border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:600;margin-bottom:8px}
+.badm{background:light-dark(#fff4d1,#2e2710);color:light-dark(#5b4300,#f3d98a);border-radius:10px;padding:8px 12px;font-size:14.5px;margin-bottom:8px}
+.st-t{width:100%;margin:2px 0 6px}.st-t th{white-space:normal}
+pre.diag{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:13.5px/1.5 "JetBrains Mono",monospace;overflow-x:auto;margin:4px 0 12px}
+pre.diag .kw{color:var(--cd)}pre.diag .st{color:light-dark(#2d7a12,#a8f08a)}pre.diag .fn{color:light-dark(#b25d00,#ffb86b)}pre.diag .nu{color:light-dark(#b8255f,#ff8fb8)}
+.ed{margin-top:12px;border:2px solid var(--c);border-radius:14px;overflow:hidden}
+.ed textarea{display:block;width:100%;min-height:150px;resize:vertical;border:0;background:#15121f;color:#ece9ff;font:14px/1.55 "JetBrains Mono",monospace;padding:12px 14px;tab-size:2}
+.edb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--soft)}
+.edb .hk{font-size:12.5px;color:var(--mute);margin-left:auto}
+.out:not(:empty){padding:10px 12px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tag{display:inline-block;font:700 11.5px Inter;padding:3px 9px;border-radius:20px;margin-right:7px;vertical-align:2px;white-space:nowrap}
+.E{background:#c9f5df;color:#06603a}.M{background:#ffe8b3;color:#6e4a00}.H{background:#ffd3dc;color:#99173b}.C{background:#dfe2ff;color:#2f2f9a}.K{background:#ffd6f2;color:#8a1269}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.box{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--soft)}
+.box>b{display:block;font:700 12.5px Inter;color:var(--cd);margin-bottom:6px}.box p{margin:0}
+.predict{font:600 14px Inter;color:var(--cd);margin:10px 0 0}
+.recap{background:var(--cs);border-radius:18px;padding:18px 20px;margin-top:20px}
+.recap h3{font-size:19px;margin-bottom:8px}.recap ul{margin:0;padding-left:20px}.recap li{margin:4px 0}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.pnav a{border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card)}.pnav a:hover{border-color:var(--c)}
+.pnav small{display:block;color:var(--mute);font-size:13px}.pnav b{font:700 17px "Space Grotesk"}
+.pnav .nx{text-align:right;grid-column:2}
+/* search, quiz, cheat sheet, playground */
+.ph{margin-bottom:18px}.ph h1{font-size:clamp(28px,4vw,40px)}.ph p{color:var(--mute);margin:6px 0 0}
+.sr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:12px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.sr:hover{background:var(--card)}.sr small{display:block;color:var(--mute);font-size:13px}
+mark{background:#ffd166;color:#000;border-radius:3px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fc .fh{background:var(--c);color:#15121f;padding:12px 18px;display:flex;justify-content:space-between;gap:10px;font:600 13.5px Inter;flex-wrap:wrap}
+.fc .fb{padding:20px 22px}.fc h2{font-size:clamp(22px,3vw,28px);margin-bottom:10px}
+.fc .fa{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.qbar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:0 0 14px}.qbar i{display:block;height:100%;background:#ffd166}
+.cs{columns:2 340px;column-gap:14px}
+.csm{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.csm h3{background:var(--c);color:#15121f;padding:10px 14px;font-size:16.5px}.csm ul{margin:0;padding:10px 14px 12px 32px;font-size:14.5px}.csm li{margin:4px 0}
+.pg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.tl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.tl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-height:44px}
+.tl button:hover{background:var(--soft)}.tl b{font-family:"JetBrains Mono",monospace;font-size:14px}.tl small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
+details.dt{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+details.dt summary{cursor:pointer;padding:10px 14px;font:600 15px "JetBrains Mono",monospace;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.dt .tw{padding:0 12px 12px}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:16px}.modal.on{display:grid}
+.modal>div{background:var(--card);border-radius:18px;padding:22px;max-width:400px}.modal p{margin:0 0 16px}.modal .r{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#15121f;color:#fff;padding:10px 18px;border-radius:30px;font-weight:600;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sync{font-size:12.5px;color:var(--mute);padding:14px 10px 0}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{position:sticky;top:0;height:auto;z-index:15;border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;gap:6px;overflow-x:auto}
+ .side .lbl,.side .k,.sync{display:none}
+ .nav{display:flex;gap:6px;flex:none;padding:5px 10px 5px 5px;white-space:nowrap;font-size:14px}
+ .nav .dot{width:26px;height:26px;font-size:11.5px}.nav .t{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+ .top{position:static}.tabs{top:52px}
+ .hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.howto{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pg{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .howto{grid-template-columns:1fr}
+ .cb{padding:0 14px 16px}
+ .ch{grid-template-columns:36px minmax(0,1fr) auto;padding:12px;gap:10px}
+ .top input{order:3;max-width:none;margin:0;flex-basis:100%}.brand{margin-right:auto}
+ .pnav{grid-template-columns:1fr}.pnav .nx{grid-column:1}
+ .edb .hk{display:none}.mosaic{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.tile small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top">
+ <a class="brand" href="#home"><span class="logo"><i style="background:#ff8a5b"></i><i style="background:#ffd166"></i><i style="background:#3ddc97"></i><i style="background:#4cc9f0"></i><i style="background:#9b8cff"></i><i style="background:#ff7eb6"></i></span>SQL interview roadmap</a>
+ <input type="search" id="q" placeholder="Search lessons, questions, tricky ones…" aria-label="Search">
+ <span class="chip" id="pill">0% done</span>
+ <span class="chip" id="streak" title="Days in a row with at least one item ticked">Streak <b>0</b></span>
+ <button class="btn" id="cont">Continue</button>
+</header>
+<div class="shell">
+ <nav class="side" id="side" aria-label="Modules"></nav>
+ <main id="main"><p>Loading the roadmap…</p></main>
+</div>
+<div class="modal" id="mdl"><div><p>Clear every tick and bookmark and start again? This cannot be undone.</p><div class="r"><button class="btn" id="no">Keep my progress</button><button class="btn" id="yes" style="background:#d6204a;color:#fff;border-color:#d6204a">Reset everything</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>window.__blocked=[];document.addEventListener('securitypolicyviolation',e=>window.__blocked.push(e.violatedDirective+': '+(e.blockedURI||'inline')));</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js"></script>
+<script>
+{
+const D=/*DATA*/null;
+const M=D.M,R=D.R;
+const COL=['#ff8a5b','#ffc145','#b5e048','#3ddc97','#2ec4b6','#4cc9f0','#5b8cff','#9b8cff','#c77dff','#ff7eb6','#ff6b81','#ffa94d','#ffd43b','#69db7c','#38d9a9','#74c0fc','#b197fc'];
+const col=i=>COL[i%COL.length];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG={E:'Easy',M:'Medium',H:'Hard',C:'Theory',K:'Tricky'};
+const TABLES=[['employees','id, name, email, dept_id, manager_id, salary, hire_date','7 people; Karan has no department, Asha has no manager'],['departments','id, name, city','4 teams; Marketing has nobody'],['customers','id, name, city, signup_date','4 customers; Sara has no city'],['orders','id, customer_id, order_date, amount, status','7 orders, Jan to Mar 2026'],['order_items','order_id, product_id, qty, price','What is inside each order'],['products','id, name, category, price','5 products in 2 categories'],['logins','user_id, login_date','Daily logins, for streak questions']];
+const KW=new Set('SELECT FROM WHERE AND OR NOT IN IS NULL AS JOIN INNER LEFT RIGHT FULL OUTER CROSS ON GROUP BY HAVING ORDER ASC DESC LIMIT OFFSET DISTINCT CASE WHEN THEN ELSE END WITH RECURSIVE UNION ALL INTERSECT EXCEPT OVER PARTITION ROWS RANGE BETWEEN PRECEDING FOLLOWING UNBOUNDED CURRENT ROW INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE INDEX VIEW TRIGGER ALTER ADD COLUMN DROP PRIMARY KEY FOREIGN REFERENCES UNIQUE CHECK DEFAULT BEGIN COMMIT ROLLBACK SAVEPOINT TO EXISTS LIKE EXPLAIN QUERY PLAN CONFLICT DO AFTER BEFORE OF FOR INTEGER INT TEXT RETURNS RETURN CALL LANGUAGE MATERIALIZED REFRESH INTERVAL WINDOW TRUNCATE NUMERIC VARCHAR DATE PROCEDURE FUNCTION LATERAL MERGE USING MATCHED GRANT REVOKE ROLE ROLLUP TOP'.split(' '));
+function hl(src){const re=/(--[^\n]*)|('(?:[^']|'')*')|("[^"\n]*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][A-Za-z_0-9]*\b)/g;let o='',i=0,m;
+ while((m=re.exec(src))){o+=esc(src.slice(i,m.index));const t=esc(m[0]);
+  if(m[1])o+=`<span class="cm">${t}</span>`;else if(m[2])o+=`<span class="st">${t}</span>`;else if(m[3])o+=t;else if(m[4])o+=`<span class="nu">${t}</span>`;
+  else if(KW.has(m[0]))o+=`<span class="kw">${t}</span>`;else if(src[re.lastIndex]==='(')o+=`<span class="fn">${t}</span>`;else o+=t;i=re.lastIndex}
+ return o+esc(src.slice(i))}
+const ALL=[];M.forEach((m,mi)=>{m.l.forEach(x=>ALL.push({id:x.id,mi,k:'l',x}));m.q.forEach(x=>ALL.push({id:x.id,mi,k:'q',x}));(m.k||[]).forEach(x=>ALL.push({id:x.id,mi,k:'k',x}))});
+const BY=Object.fromEntries(ALL.map(a=>[a.id,a]));
+let done={},star={},term='',ref=null,tabs={},open=new Set(),lastView='',pending=null,quiz=null;
+try{done=JSON.parse(localStorage.getItem('sqlRoadmap')||'{}');star=JSON.parse(localStorage.getItem('sqlRoadmapStar')||'{}')}catch(e){}
+const modIds=mi=>ALL.filter(a=>a.mi===mi).map(a=>a.id);
+const cnt=ids=>ids.filter(i=>done[i]).length;
+const pctAll=()=>Math.round(100*cnt(ALL.map(a=>a.id))/ALL.length);
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function streak(){const days=new Set(Object.values(done).filter(v=>v>1e12).map(dayKey));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const tickSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const starSvg=on=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+const chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
+function table(res,label){
+ if(!res)return '';
+ if(res.e)return `<div class="err">Error: ${esc(res.e)}</div>`;
+ if(res.msg)return `<div class="okm">${esc(res.msg)}</div>`;
+ const n=res.r.length;
+ return `<div class="resh">${label||'Result'} · ${n} row${n===1?'':'s'}</div><div class="tw"><table><thead><tr>${res.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${res.r.map(r=>`<tr>${r.map(v=>v===null?'<td><span class="nul">NULL</span></td>':typeof v==='number'?`<td class="n">${esc(Math.round(v*1e4)/1e4)}</td>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${res.c.length}"><span class="nul">No rows (empty result)</span></td></tr>`}</tbody></table></div>`}
+function stbl(t){return `<div class="tw"><table class="st-t"><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t[1].map(r=>`<tr>${r.map(c=>`<td>${/^(WHERE|SELECT)/.test(c)?'<code>'+esc(c)+'</code>':c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const codeBlock=(code,label,btns,res,rlabel)=>`<div class="ex"><div class="exh"><span>${label}</span>${btns}</div><pre class="code">${hl(code)}</pre>${res?`<div class="res">${table(res,rlabel)}</div>`:''}</div>`;
+/* ---------- views ---------- */
+function side(){
+ const h=location.hash.slice(1)||'home';
+ let s=`<a class="nav${h==='home'?' on':''}" href="#home"><span class="dot ghost">⌂</span><span class="t">Home</span><span></span></a>
+ <a class="nav${h==='revise'?' on':''}" href="#revise"><span class="dot" style="--c:#ffd166">?</span><span class="t">Revision quiz</span><span class="k">${Object.keys(star).length?'★ '+Object.keys(star).length:''}</span></a>
+ <a class="nav${h==='cheatsheet'?' on':''}" href="#cheatsheet"><span class="dot" style="--c:#ff7eb6">✎</span><span class="t">Cheat sheet</span><span></span></a>
+ <a class="nav${h==='playground'?' on':''}" href="#playground"><span class="dot" style="--c:#4cc9f0">▶</span><span class="t">SQL playground</span><span></span></a><div class="lbl">Modules</div>`;
+ s+=M.map((m,i)=>{const ids=modIds(i),n=cnt(ids),f=n===ids.length;return `<a class="nav${h==='m-'+(i+1)?' on':''}" href="#m-${i+1}" style="--c:${col(i)}"><span class="dot">${f?'✓':i+1}</span><span class="t">${esc(m.t)}</span><span class="k">${n}/${ids.length}</span></a>`}).join('');
+ s+=`<div class="sync" id="sync">${ref?'Progress saved to your account':'Progress saved in this browser'}</div><div class="sync"><button class="btn sm" id="rs">Reset progress</button></div>`;
+ $('#side').innerHTML=s;
+ const on=$('#side .nav.on');if(on&&innerWidth<=900)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function stats(){const p=pctAll();$('#pill').textContent=p+'% done';$('#streak').innerHTML=`Streak <b>${streak()}</b> day${streak()===1?'':'s'}`;return p}
+function home(){
+ const p=stats(),by=k=>ALL.filter(a=>a.k===k).map(a=>a.id);
+ const dM=M.filter((m,i)=>{const ids=modIds(i);return cnt(ids)===ids.length}).length,started=cnt(ALL.map(a=>a.id))>0;
+ return `<section class="hero"><div><h1>Crack SQL interviews, one colourful step at a time</h1><p>${M.length} modules · ${by('l').length} lessons · ${by('q').length} practice questions · ${by('k').length} tricky interview questions. Plain English, real examples you can run, and answers that check themselves.</p>
+ <div class="acts"><button class="btn go" data-act="cont">${started?'Continue where you left off':'Start module 1'} →</button><a class="btn" href="#revise">Quick revision quiz</a><a class="btn" href="#cheatsheet">Cheat sheet</a></div></div>
+ <div class="mosaic">${M.map((m,i)=>{const ids=modIds(i),f=cnt(ids)/ids.length;return `<a class="tile${f<.55?' low':''}" href="#m-${i+1}" style="--c:${col(i)}" title="${esc(m.t)}: ${Math.round(f*100)}% done"><span class="fill" style="height:${Math.round(f*100)}%"></span><b>${f===1?'✓':i+1}</b><small>${esc(m.t)}</small></a>`}).join('')}</div></section>
+ <div class="stats"><div class="stat" style="--c:#3ddc97"><b>${p}%</b><span>of the roadmap done</span></div><div class="stat"><b>${cnt(by('l'))}<small style="font-size:15px;color:var(--mute)"> / ${by('l').length}</small></b><span>lessons understood</span></div><div class="stat"><b>${cnt(by('q'))+cnt(by('k'))}<small style="font-size:15px;color:var(--mute)"> / ${by('q').length+by('k').length}</small></b><span>questions solved</span></div><div class="stat"><b>${streak()} 🔥</b><span>day streak · ${dM} module${dM===1?'':'s'} finished</span></div></div>
+ <div class="howto"><div style="--c:#ff8a5b"><i>1</i><b>Learn</b><p>Short lessons with a "think of it like" comparison and a real query + result.</p></div><div style="--c:#4cc9f0"><i>2</i><b>Run it</b><p>"Try it yourself" lets you edit any example and run it on the sample company data.</p></div><div style="--c:#3ddc97"><i>3</i><b>Practise</b><p>Write your own answer and press "Check my answer". Correct answers tick themselves.</p></div><div style="--c:#ff7eb6"><i>4</i><b>Beat the traps</b><p>Tricky questions show the gotchas interviewers love. Star any card to revise it later.</p></div></div>
+ <h2 class="sec">All modules</h2><div class="grid">${M.map((m,i)=>{const ids=modIds(i),n=cnt(ids);return `<a class="mc" href="#m-${i+1}" style="--c:${col(i)}"><div class="hd"><small>Module ${i+1}</small><h3>${esc(m.t)}</h3></div><div class="bd"><p>${esc(m.d)}</p><div class="bar"><i style="width:${Math.round(100*n/ids.length)}%"></i></div><div class="row"><span>${m.l.length} lessons · ${m.q.length} practice · ${(m.k||[]).length} tricky</span><span>${n===ids.length?'Done ✓':n?n+'/'+ids.length:'New'}</span></div></div></a>`}).join('')}</div>`}
+const header=(x,tag)=>{const d=!!done[x.id],o=open.has(x.id),s=!!star[x.id];return `<div class="ch" data-act="tog" data-id="${x.id}"><button class="tick" data-act="tick" data-id="${x.id}" aria-pressed="${d}" aria-label="Mark ${esc(x.t)} as done">${tickSvg}</button><div><h3>${tag||''}${esc(x.t)}</h3>${x.s?`<p class="s">${esc(x.s)}</p>`:''}</div><div class="cr"><button class="star" data-act="star" data-id="${x.id}" aria-pressed="${s}" aria-label="Save ${esc(x.t)} to revise later" title="Revise later">${starSvg(s)}</button>${chev}</div></div>`};
+const wrap=(x,inner,tag)=>`<article class="card${done[x.id]?' done':''}${open.has(x.id)?' open':''}" id="c-${x.id}">${header(x,tag)}<div class="cb"${open.has(x.id)?'':' hidden'}>${inner}</div></article>`;
+const footBtn=(id,label)=>`<div class="foot"><button class="btn${done[id]?'':' pri'}" data-act="tick" data-id="${id}">${done[id]?'Mark as not done':label}</button></div>`;
+function lessonCard(x){
+ let b=`<p>${x.x}</p>`;
+ if(x.a)b+=`<div class="ana"><b>Think of it like</b>${x.a}</div>`;
+ if(x.tbl)b+=stbl(x.tbl);
+ if(x.pre)b+=`<pre class="diag">${hl(x.pre)}</pre>`;
+ if(x.q)b+=codeBlock(x.q,'Example'+(x.run?' · runs on the sample data':''),`<button data-act="copy" data-k="l:${x.id}">Copy</button>${x.run?`<button data-act="try" data-k="l:${x.id}">Try it yourself</button>`:''}`,R[x.id])+'<div class="edslot"></div>';
+ if(x.n)b+=`<p class="note">${x.n}</p>`;
+ if(x.tip)b+=`<div class="tipb"><b>Interview tip</b>${x.tip}</div>`;
+ return wrap(x,b+footBtn(x.id,'I understand this ✓'))}
+function qCard(x){
+ const runnable=x.d!=='C'&&!x.lc;
+ let b=x.p?`<p>${esc(x.p)}</p>`:'';
+ b+=`<div class="acts">${x.hint?`<button class="btn sm" data-act="show" data-w="hint">Hint</button>`:''}${runnable?`<button class="btn sm" data-act="try" data-k="q:${x.id}">Try it here</button>`:''}<button class="btn sm" data-act="show" data-w="ans">Show answer</button>${x.lc?`<a class="btn sm" href="https://leetcode.com/problems/${esc(x.lc)}/" target="_blank" rel="noopener">Solve on LeetCode ↗</a>`:''}</div>`;
+ if(x.hint)b+=`<div class="box" data-w="hint" hidden><b>Hint</b><p>${esc(x.hint)}</p></div>`;
+ b+=`<div class="edslot"></div><div class="box" data-w="ans" hidden><b>Answer</b>${x.d==='C'?`<p>${esc(x.ans)}</p>`:codeBlock(x.ans,x.lc?'Uses LeetCode\'s tables: run it on LeetCode':'Answer query',`<button data-act="copy" data-k="a:${x.id}">Copy</button>`,R['a_'+x.id],'Expected result')}</div>`;
+ return wrap(x,b+footBtn(x.id,'Solved it ✓'),`<span class="tag ${x.d}">${TAG[x.d]}</span>`)}
+function kBody(x){
+ let b=`<p>${esc(x.p)}</p>`;
+ if(x.sql)b+=codeBlock(x.sql,'Predict the output first',`<button data-act="copy" data-k="k:${x.id}">Copy</button><button data-act="try" data-k="k:${x.id}">Run it yourself</button>`)+'<div class="edslot"></div>';
+ b+=`<div class="acts"><button class="btn sm pri" data-act="show" data-w="ans">${x.sql?'Reveal the answer':'Show the answer'}</button></div><div class="box" data-w="ans" hidden><b>Answer</b><p>${esc(x.ans)}</p>${R['k_'+x.id]?`<div style="margin-top:10px">${table(R['k_'+x.id],'Actual output')}</div>`:''}</div>`;
+ return b}
+const kCard=x=>wrap(x,kBody(x)+footBtn(x.id,'Got it ✓'),'<span class="tag K">Tricky</span>');
+function mod(mi){
+ const m=M[mi],ids=modIds(mi),n=cnt(ids),t=tabs[mi]||'l';stats();
+ const list=t==='l'?m.l:t==='q'?m.q:m.k||[];
+ if(lastView!=='m-'+(mi+1)+t&&!pending){const f=list.find(x=>!done[x.id]);if(f)open.add(f.id)}
+ const prev=mi>0?`<a href="#m-${mi}"><small>← Previous</small><b>${esc(M[mi-1].t)}</b></a>`:'';
+ const next=mi<M.length-1?`<a class="nx" href="#m-${mi+2}"><small>Next →</small><b>${esc(M[mi+1].t)}</b></a>`:'';
+ const tb=(k,label,arr)=>`<button class="tab" role="tab" aria-selected="${t===k}" data-act="tab" data-t="${k}">${label}<span>${cnt(arr.map(x=>x.id))}/${arr.length}</span></button>`;
+ let body;
+ if(t==='l')body=m.l.map(lessonCard).join('')+(m.rec?`<div class="recap"><h3>Cheat sheet: remember these</h3><ul>${m.rec.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:'')+`<div class="acts" style="margin-top:16px"><button class="btn pri" data-act="tab" data-t="q">Practice questions →</button><button class="btn" data-act="tab" data-t="k">Tricky questions →</button></div>`;
+ else if(t==='q')body=`<p class="intro">"Try it here" questions run on the <a href="#playground">sample data</a> and check your answer automatically. The others link to LeetCode, where you can run them for free.</p>`+m.q.map(qCard).join('')+`<div class="acts" style="margin-top:16px"><button class="btn pri" data-act="tab" data-t="k">Tricky questions →</button></div>`;
+ else body=`<p class="intro">These are the traps interviewers set to see if you really understand. Read the question, <b>decide your answer first</b>, then reveal it.</p>`+(m.k||[]).map(kCard).join('');
+ return `<section class="band"><small>Module ${mi+1} of ${M.length}</small><h1>${esc(m.t)}</h1><p>${esc(m.d)}</p><div class="mp"><div class="bar"><i id="mbar" style="width:${Math.round(100*n/ids.length)}%"></i></div><span id="mcnt">${n} of ${ids.length} done</span></div><span class="big" aria-hidden="true">${mi+1}</span></section>
+ <div class="why"><b>Why it matters:</b><span>${esc(m.why)}</span></div>
+ <div class="tabs" role="tablist">${tb('l','Lessons',m.l)}${tb('q','Practice',m.q)}${tb('k','Tricky questions',m.k||[])}</div>
+ <div id="list">${body}</div><nav class="pnav">${prev}${next}</nav>`}
+function cheats(){stats();
+ return `<div class="ph"><h1>Cheat sheet</h1><p>The key points of every module on one page. Read it the night before an interview.</p><div class="acts"><button class="btn sm" data-act="copycs">Copy as text</button></div></div>
+ <div class="cs">${M.map((m,i)=>`<div class="csm" style="--c:${col(i)}"><h3>${i+1}. ${esc(m.t)}</h3><ul>${(m.rec||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`).join('')}</div>`}
+function pool(mode){
+ let p=ALL.filter(a=>a.k==='k'||(a.k==='q'&&a.x.d==='C'));
+ if(mode==='star')p=ALL.filter(a=>star[a.id]);else if(mode==='todo')p=p.filter(a=>!done[a.id]);
+ for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p}
+function revise(){stats();
+ if(!quiz)quiz={mode:'todo',list:pool('todo'),i:0,knew:0};
+ const segs=[['todo','Not done yet'],['all','All tricky + theory'],['star','My starred ('+Object.keys(star).length+')']].map(([k,l])=>`<button class="tab" aria-selected="${quiz.mode===k}" data-act="qmode" data-m="${k}" style="--c:#ffd166">${l}</button>`).join('');
+ let card;
+ if(!quiz.list.length)card=`<div class="fc" style="--c:#ffd166"><div class="fb"><h2>Nothing here yet</h2><p>${quiz.mode==='star'?'Tap the ☆ on any card to save it for revision.':'You have done all of these. Try "All tricky + theory".'}</p></div></div>`;
+ else if(quiz.i>=quiz.list.length)card=`<div class="fc" style="--c:#3ddc97"><div class="fb"><h2>Round finished!</h2><p>You knew ${quiz.knew} of ${quiz.list.length}. Cards you marked "revise later" are starred.</p><div class="fa"><button class="btn pri" data-act="qmode" data-m="${quiz.mode}">Shuffle and go again</button><a class="btn" href="#home">Back home</a></div></div></div>`;
+ else{const a=quiz.list[quiz.i],x=a.x,c=col(a.mi);
+  const inner=a.k==='k'?kBody(x):a.k==='q'?`<p>${esc(x.p||'')}</p><div class="acts"><button class="btn sm pri" data-act="show" data-w="ans">Show the answer</button></div><div class="box" data-w="ans" hidden><b>Answer</b>${x.d==='C'?`<p>${esc(x.ans)}</p>`:codeBlock(x.ans,'Answer','',R['a_'+x.id])}</div>`:`<p>${x.x}</p>${x.a?`<div class="ana"><b>Think of it like</b>${x.a}</div>`:''}`;
+  card=`<div class="qbar"><i style="width:${Math.round(100*quiz.i/quiz.list.length)}%"></i></div><div class="fc" style="--c:${c}"><div class="fh"><span>Module ${a.mi+1}: ${esc(M[a.mi].t)}</span><span>Card ${quiz.i+1} of ${quiz.list.length}</span></div><div class="fb"><h2>${a.k==='k'?'<span class="tag K">Tricky</span>':''}${esc(x.t)}</h2><div class="cb" style="padding:0">${inner}</div><div class="fa"><button class="btn pri" data-act="qnext" data-r="knew" style="--c:#3ddc97">I knew it ✓</button><button class="btn" data-act="qnext" data-r="later">Revise later ★</button><button class="btn" data-act="qnext" data-r="skip">Skip</button></div></div></div>`}
+ return `<div class="ph"><h1>Revision quiz</h1><p>Flashcards of tricky and theory questions, shuffled. Say your answer out loud as if in an interview, then check.</p></div><div class="seg">${segs}</div>${card}`}
+function play(){stats();
+ return `<div class="ph"><h1>SQL playground</h1><p>All examples use this small online-shop company. Write any SQL and run it; changes stay until you reset the data.</p></div>
+ <div class="pg"><div class="tl">${TABLES.map(t=>`<button data-act="peek" data-t="${t[0]}"><b>${t[0]}</b><small>${t[1]}</small></button>`).join('')}</div>
+ <div><div class="ed" id="pged" style="--c:#4cc9f0"><textarea spellcheck="false" aria-label="SQL editor">SELECT e.name, d.name AS department, e.salary
+FROM employees e
+LEFT JOIN departments d ON d.id = e.dept_id
+ORDER BY e.salary DESC;</textarea><div class="edb"><button class="btn pri sm" data-act="prun">Run ▶</button><button class="btn sm" data-act="preset">Reset data</button><span class="hk">Ctrl + Enter to run · Tab indents</span></div><div class="out"></div></div></div></div>
+ <h2 class="sec" style="margin-top:30px">What is in each table</h2>${TABLES.map(t=>`<details class="dt"><summary>${t[0]} <span class="nul" style="font-family:Inter">${esc(t[2])}</span></summary><div class="tw">${table(R['t_'+t[0]],t[0])}</div></details>`).join('')}`}
+function search(){
+ const hits=ALL.filter(a=>{const x=a.x;return (x.t+' '+(x.s||'')+' '+(x.x||'')+' '+(x.p||'')+' '+(x.ans||'')+' '+M[a.mi].t).replace(/<[^>]+>/g,'').toLowerCase().includes(term)});
+ const re=new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+ const kind=a=>a.k==='l'?'Lesson':a.k==='k'?'Tricky question':'Practice · '+TAG[a.x.d];
+ return `<div class="ph"><h1>Search</h1><p>${hits.length} result${hits.length===1?'':'s'} for “${esc(term)}”</p></div>`+(hits.length?hits.map(a=>`<a class="sr" href="#m-${a.mi+1}" data-act="goto" data-id="${a.id}" style="--c:${col(a.mi)}"><span class="dot">${done[a.id]?'✓':a.k==='l'?'L':a.k==='k'?'!':'Q'}</span><span>${esc(a.x.t).replace(re,'<mark>$1</mark>')}<small>Module ${a.mi+1}: ${esc(M[a.mi].t)} · ${kind(a)}</small></span></a>`).join(''):'<p class="note">Nothing found. Try a shorter word like "join", "null" or "index".</p>')}
+function render(){
+ const h=location.hash.slice(1)||'home';let html,view=h,ci=-1;
+ if(term){html=search();view='search'}
+ else if(h==='playground')html=play();
+ else if(h==='cheatsheet')html=cheats();
+ else if(h==='revise')html=revise();
+ else if(/^m-\d+$/.test(h)&&+h.slice(2)>=1&&+h.slice(2)<=M.length){ci=+h.slice(2)-1;html=mod(ci);view=h+(tabs[ci]||'l')}
+ else{html=home();view='home'}
+ document.documentElement.style.setProperty('--c',ci>=0?col(ci):'#7c6cff');
+ $('#main').innerHTML=html;side();
+ if(pending){const el=document.getElementById('c-'+pending);pending=null;if(el)el.scrollIntoView({block:'start'})}
+ else if(view!==lastView)window.scrollTo(0,0);
+ lastView=view}
+/* ---------- SQL engine (sql.js) ---------- */
+let SQLp=null,pgdb=null;
+const SRCS=['https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js','https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-asm.js','https://unpkg.com/sql.js@1.10.3/dist/sql-asm.js'];
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('blocked: '+u))};document.head.appendChild(s)})}
+function engine(){
+ if(!SQLp)SQLp=(async()=>{const errs=[];
+  for(let w=0;w<60&&typeof window.initSqlJs!=='function';w++)await new Promise(r=>setTimeout(r,250));
+  if(typeof window.initSqlJs==='function'){try{return await window.initSqlJs()}catch(e){errs.push('start: '+(e.message||e))}}
+  else errs.push('page script tag did not load');
+  for(const u of SRCS){
+   try{if(typeof window.initSqlJs!=='function')await loadScript(u);if(typeof window.initSqlJs==='function')return await window.initSqlJs()}
+   catch(e){errs.push(e.message||String(e))}}
+  throw new Error('Could not start the SQL engine. The example results on each lesson still work. Details: '+errs.concat(window.__blocked||[]).join(' | '))})();
+ SQLp.catch(()=>{SQLp=null});return SQLp}
+function freshDb(SQL){const db=new SQL.Database();db.exec(D.SEED);return db}
+async function exec(sql,keep){
+ const SQL=await engine();let db=keep?(pgdb||(pgdb=freshDb(SQL))):freshDb(SQL);
+ try{let last=null;
+  for(const st of db.iterateStatements(sql)){const c=st.getColumnNames(),r=[];while(st.step())r.push(st.get());if(c.length)last={c,r}}
+  return last||{msg:'Done. The statement ran but returns no rows to show.'}}
+ catch(e){return {e:e.message}}finally{if(!keep)db.close()}}
+const norm=r=>r.map(row=>JSON.stringify(row.map(v=>typeof v==='number'?Math.round(v*1e4)/1e4:v)));
+async function runIn(ed,mode){
+ const out=ed.querySelector('.out'),sql=ed.querySelector('textarea').value;
+ out.innerHTML='<div class="resh">Running… (the SQL engine loads the first time, this takes a moment)</div>';
+ try{
+  const res=await exec(sql,mode==='play');
+  if(mode!=='check'){out.innerHTML=table(res);return}
+  const id=ed.dataset.k.slice(2),q=BY[id].x;
+  if(res.e||res.msg){out.innerHTML=table(res);return}
+  const exp=R['a_'+id]||await exec(q.ans);
+  const a=norm(res.r),b=norm(exp.r),ord=/ORDER\s+BY[^)]*$/i.test(q.ans);
+  const same=res.c.length===exp.c.length&&a.length===b.length&&(ord?a.join()==b.join():[...a].sort().join()==[...b].sort().join());
+  if(same){out.innerHTML='<div class="okm">Correct! Your result matches the expected answer. Marked as done.</div>'+table(res,'Your result');if(!done[id])setDone(id,true)}
+  else out.innerHTML=`<div class="badm">Not quite. You got ${res.r.length} row${res.r.length===1?'':'s'} × ${res.c.length} column${res.c.length===1?'':'s'}; the expected answer has ${exp.r.length} × ${exp.c.length}${ord?', in a specific order':''}. Compare below, or open the hint.</div>`+table(res,'Your result')+'<div style="height:10px"></div>'+table(exp,'Expected result');
+ }catch(e){out.innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+/* ---------- progress ---------- */
+let timer=null;
+function save(){
+ try{localStorage.setItem('sqlRoadmap',JSON.stringify(done));localStorage.setItem('sqlRoadmapStar',JSON.stringify(star))}catch(e){}
+ if(!ref)return;clearTimeout(timer);
+ timer=setTimeout(()=>ref.set({done,star,updated:Date.now()}).then(()=>{const s=$('#sync');if(s)s.textContent='Progress saved to your account'}).catch(()=>{const s=$('#sync');if(s)s.textContent='Saved in this browser only'}),600)}
+function refreshMod(mi){
+ if(!$('#mbar'))return;const ids=modIds(mi),n=cnt(ids),m=M[mi];
+ $('#mbar').style.width=Math.round(100*n/ids.length)+'%';$('#mcnt').textContent=`${n} of ${ids.length} done`;
+ const tb=document.querySelectorAll('.tab span'),arr=[m.l,m.q,m.k||[]];tb.forEach((s,i)=>{if(arr[i])s.textContent=cnt(arr[i].map(x=>x.id))+'/'+arr[i].length})}
+function setDone(id,v){
+ if(v)done[id]=Date.now();else delete done[id];save();
+ const c=document.getElementById('c-'+id),a=BY[id];
+ if(c){c.classList.toggle('done',v);c.querySelector('.tick').setAttribute('aria-pressed',v);const f=c.querySelector('.foot .btn');if(f){f.textContent=v?'Mark as not done':(a.k==='l'?'I understand this ✓':a.k==='k'?'Got it ✓':'Solved it ✓');f.classList.toggle('pri',!v)}}
+ refreshMod(a.mi);side();stats();
+ if(v){const ids=modIds(a.mi);toast(cnt(ids)===ids.length?`Module ${a.mi+1} complete! 🎉`:'Nice, marked as done');
+  if(c){c.classList.remove('open');c.querySelector('.cb').hidden=true;open.delete(id);
+   const nx=c.nextElementSibling;if(nx&&nx.classList.contains('card')&&!nx.classList.contains('done')){open.add(nx.id.slice(2));nx.classList.add('open');nx.querySelector('.cb').hidden=false;nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}}
+function setStar(id,v){if(v)star[id]=1;else delete star[id];save();document.querySelectorAll(`.star[data-id="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',v);b.innerHTML=starSvg(v)});side();toast(v?'Saved to revise later':'Removed from revise later')}
+function cont(){
+ const a=ALL.find(a=>!done[a.id]);if(!a){toast('You have finished the whole roadmap! 🎉');return}
+ tabs[a.mi]=a.k;open.add(a.id);pending=a.id;term='';$('#q').value='';
+ if(location.hash==='#m-'+(a.mi+1))render();else location.hash='m-'+(a.mi+1)}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ if(e.target.id==='rs'){$('#mdl').classList.add('on');return}
+ const t=e.target.closest('[data-act]');if(!t)return;const act=t.dataset.act;
+ if(act==='tick'){e.stopPropagation();const id=t.dataset.id;setDone(id,!done[id]);return}
+ if(act==='star'){e.stopPropagation();const id=t.dataset.id;setStar(id,!star[id]);return}
+ if(act==='tog'){const id=t.dataset.id,c=t.closest('.card'),o=!c.classList.contains('open');c.classList.toggle('open',o);c.querySelector('.cb').hidden=!o;o?open.add(id):open.delete(id);return}
+ if(act==='tab'){const mi=+location.hash.slice(3)-1;tabs[mi]=t.dataset.t;render();window.scrollTo(0,0);return}
+ if(act==='cont'){cont();return}
+ if(act==='show'){const b=t.closest('.cb').querySelector(`.box[data-w="${t.dataset.w}"]`);if(!t.dataset.l)t.dataset.l=t.textContent;b.hidden=!b.hidden;t.textContent=b.hidden?t.dataset.l:(t.dataset.w==='hint'?'Hide hint':'Hide the answer');return}
+ if(act==='copy'){const[k,id]=t.dataset.k.split(':'),x=BY[id].x,txt=k==='l'?x.q:k==='k'?x.sql:x.ans;navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked; select the text instead'));return}
+ if(act==='copycs'){navigator.clipboard.writeText(M.map((m,i)=>`${i+1}. ${m.t}\n`+(m.rec||[]).map(r=>'- '+r).join('\n')).join('\n\n')).then(()=>toast('Cheat sheet copied'),()=>toast('Copy was blocked'));return}
+ if(act==='try'){const slot=t.closest('.cb').querySelector('.edslot'),k=t.dataset.k;
+  if(slot.firstChild){slot.innerHTML='';return}
+  const id=k.slice(2),x=BY[id].x,isQ=k[0]==='q',start=isQ?'-- Write your query here, then press Run or Check my answer\n':k[0]==='k'?x.sql:x.q;
+  slot.innerHTML=`<div class="ed" data-k="${k}"><textarea spellcheck="false" aria-label="SQL editor">${esc(start)}</textarea><div class="edb"><button class="btn pri sm" data-act="run">Run ▶</button>${isQ&&x.chk?'<button class="btn sm" data-act="check">Check my answer</button>':''}${isQ?'':'<button class="btn sm" data-act="resetq">Reset query</button>'}<span class="hk">Ctrl + Enter to run · fresh sample data every run</span></div><div class="out"></div></div>`;
+  const ta=slot.querySelector('textarea');ta.focus();if(isQ)ta.setSelectionRange(ta.value.length,ta.value.length);return}
+ if(act==='run'){runIn(t.closest('.ed'),'run');return}
+ if(act==='check'){runIn(t.closest('.ed'),'check');return}
+ if(act==='resetq'){const ed=t.closest('.ed'),k=ed.dataset.k,x=BY[k.slice(2)].x;ed.querySelector('textarea').value=k[0]==='k'?x.sql:x.q;ed.querySelector('.out').innerHTML='';return}
+ if(act==='prun'){runIn($('#pged'),'play');return}
+ if(act==='preset'){if(pgdb){pgdb.close();pgdb=null}$('#pged .out').innerHTML='<div class="okm">Sample data reset to the original rows.</div>';return}
+ if(act==='peek'){$('#pged textarea').value=`SELECT * FROM ${t.dataset.t};`;runIn($('#pged'),'play');return}
+ if(act==='goto'){e.preventDefault();const a=BY[t.dataset.id];tabs[a.mi]=a.k;open.add(a.id);pending=a.id;term='';$('#q').value='';if(location.hash==='#m-'+(a.mi+1))render();else location.hash='m-'+(a.mi+1);return}
+ if(act==='qmode'){const m=t.dataset.m;quiz={mode:m,list:pool(m),i:0,knew:0};render();return}
+ if(act==='qnext'){const a=quiz.list[quiz.i],r=t.dataset.r;if(r==='knew'){quiz.knew++;if(!done[a.id]){done[a.id]=Date.now();save()}if(star[a.id]){delete star[a.id];save()}}else if(r==='later'&&!star[a.id]){star[a.id]=1;save()}quiz.i++;render();window.scrollTo(0,0);return}
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('.ed textarea')){
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();const ed=e.target.closest('.ed');runIn(ed,ed.id==='pged'?'play':'run')}
+  else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end')}}
+ if(e.key==='Escape')$('#mdl').classList.remove('on')});
+$('#no').onclick=()=>$('#mdl').classList.remove('on');
+$('#yes').onclick=()=>{done={};star={};quiz=null;save();$('#mdl').classList.remove('on');open.clear();render();toast('Progress reset')};
+$('#cont').onclick=cont;
+let st=null;$('#q').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{term=e.target.value.trim().toLowerCase();render()},150)});
+addEventListener('hashchange',()=>{if(term&&!pending){term='';$('#q').value=''}if(location.hash==='#revise')quiz=null;render()});
+render();
+setTimeout(()=>engine().catch(()=>{}),1200);
+(async()=>{try{
+ if(!window.claude||!claude.use)return;
+ const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;
+ const id=await u.id();if(!id)return;const r=db.doc('data/users/'+id+'/progress');
+ const snap=await r.get();
+ if(snap.exists){const s=snap.data()||{};if(s.done)done={...s.done,...done};if(s.star)star={...s.star,...star};for(const k in done)if(!BY[k])delete done[k];for(const k in star)if(!BY[k])delete star[k]}
+ ref=r;if(Object.keys(done).length||Object.keys(star).length)save();
+ if(!document.activeElement||!document.activeElement.matches('textarea,input'))render();else side();
+}catch(e){const s=$('#sync');if(s)s.textContent='Saved in this browser only'}})();
+}
+</script>
+</body></html>
