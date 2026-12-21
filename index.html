@@ -195,15 +195,104 @@ body.muted .say{display:none}
 .actions{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.result{margin-top:20px;border-radius:var(--radius);padding:22px;border:1px solid;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.result .big{font-size:56px;line-height:1;font-family:var(--emoji)}
-.result .txt{flex:1;min-width:220px}
-.result h2{font-size:21px;margin-bottom:6px}
-.result.fail{background:var(--err-soft);border-color:#fecaca}
-.result.fail h2{color:var(--err)}
-.result.pass{background:var(--ok-soft);border-color:#bbf7d0}
-.result.pass h2{color:var(--ok)}
-.result p{margin:6px 0}
+/* two-step header: 10th certificate, then application form */
+.docsteps{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.ds-item{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:#94a3b8}
+.ds-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1.5px solid #cbd5e1;background:#fff;color:#94a3b8}
+.ds-t{min-width:0;display:flex;flex-direction:column}
+.ds-t b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-t small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-item.now{color:var(--primary)}
+.ds-item.now .ds-n{border-color:var(--primary-2);background:var(--tint);color:var(--primary)}
+.ds-item.now .ds-t small{color:var(--muted)}
+.ds-item.done{color:#1e293b}
+.ds-item.done .ds-n{border-color:#30a46c;background:#30a46c;color:#fff}
+.ds-item.done .ds-t small{color:#64748b}
+.ds-name{font-weight:700;color:#15803d;letter-spacing:.02em}
+.ds-line{flex:0 0 40px;height:2px;border-radius:2px;background:#e2e8f0}
+@media (max-width:600px){.ds-line{flex-basis:12px}.docsteps{padding:10px;gap:8px;align-items:flex-start}.ds-item{align-items:flex-start;gap:8px}.ds-n{width:26px;height:26px;font-size:13px}.ds-t b,.ds-t small{white-space:normal}.ds-line{margin-top:13px}}
+/* name check result: popup + summary strip (soft colours) */
+.res-strip,.rm-box{--c:#e5484d;--c-soft:#fff5f5;--c-ring:#fde2e2}
+.res-strip.pass,.rm-box.pass{--c:#30a46c;--c-soft:#f2fbf6;--c-ring:#d3f0df}
+.res-strip.warn,.rm-box.warn{--c:#d9822b;--c-soft:#fffaf2;--c-ring:#fbe7cc}
+.rs-ic,.rm-ic{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--c-soft);border:1px solid var(--c-ring);color:var(--c)}
+.rs-ic svg,.rm-ic svg{stroke-width:1.8}
+.res-strip{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rs-ic{width:36px;height:36px}
+.rs-ic svg{width:18px;height:18px}
+.rs-t{flex:1;min-width:160px;display:flex;flex-direction:column;gap:1px}
+.rs-t b{font-size:15px;font-weight:600;color:#1e293b}
+.rs-t span{font-size:14px;color:#64748b}
+.rs-btns{display:flex;gap:8px}
+.res-strip .btn{padding:8px 14px;font-size:14px}
+.resmodal{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.35);display:grid;place-items:center;padding:20px;animation:vfade .15s ease-out}
+.rm-box{width:min(440px,100%);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.18);overflow:hidden;animation:vpop .18s ease-out}
+.rm-head{display:flex;align-items:flex-start;gap:12px;padding:20px 16px 16px 20px}
+.rm-ic{width:40px;height:40px;margin-top:1px}
+.rm-ic svg{width:20px;height:20px}
+.rm-ti{flex:1;min-width:0}
+.rm-ti h2{margin:0;font-size:18px;font-weight:650;color:#1e293b;line-height:1.3}
+.rm-ti p{margin:3px 0 0;font-size:15px;color:#64748b;line-height:1.45}
+.rm-x{width:34px;height:34px;margin:-4px 0 0;border-radius:10px}
+.rm-x svg{width:18px;height:18px}
+.rm-body{padding:0 20px 4px;display:flex;flex-direction:column;gap:12px}
+.rm-names{border:1px solid var(--line);border-radius:12px;background:#fafbfc}
+.rm-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px}
+.rm-row+.rm-row{border-top:1px solid var(--line)}
+.rm-row span{font-size:13.5px;color:#64748b}
+.rm-row b{font-size:15px;font-weight:600;letter-spacing:.03em;color:#1e293b;text-align:right;word-break:break-word}
+.rm-row b.diff{color:#c2410c}
+.rm-row b.none{font-weight:400;font-style:italic;color:#94a3b8}
+.rm-tip{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:14.5px;color:#475569;line-height:1.45}
+.rm-tip svg{flex:none;width:18px;height:18px;margin-top:1px;color:#64748b;stroke-width:1.8}
+.rm-box.wide{width:min(560px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.rm-box.wide .rm-body{overflow-y:auto;min-height:0}
+/* form check result: big score ring + summary, then the checks grouped */
+.fc-hero{display:flex;align-items:center;gap:22px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,var(--c-soft),#fff 75%);border:1px solid var(--c-ring)}
+.fc-ring{position:relative;flex:none;width:132px;height:132px}
+.fc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fc-ring circle{fill:none;stroke-width:11}
+.fc-ring .trk{stroke:#e9edf2}
+.fc-ring .val{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.fc-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.fc-num b{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--c);font-variant-numeric:tabular-nums}
+.fc-num span{margin-top:4px;font-size:13px;font-weight:600;color:#64748b}
+.fc-sum{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.fc-verdict{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+.fc-parts{display:flex;flex-direction:column;gap:8px}
+.fc-part{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;color:#475569}
+.fc-part b{font-weight:700;color:#1e293b;font-variant-numeric:tabular-nums}
+.fc-part i{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:#e9edf2;overflow:hidden}
+.fc-part i s{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fc-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:650;background:#fff;border:1px solid var(--line)}
+.fc-chip.no{color:#c53030;border-color:#f6caca}
+.fc-chip.maybe{color:#b45f0b;border-color:#f5dcb8}
+.fc-chip.ok{color:#23845a;border-color:#c5e9d5}
+.fc-sec{margin:4px 2px -4px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:#64748b}
+.fc-sec.no{color:#c53030}.fc-sec.maybe{color:#b45f0b}.fc-sec.ok{color:#23845a}
+.fc-list .no{background:#fffafa}
+/* score above 75: the score itself (ring, bars, badge) is green, whatever the verdict */
+.fc-hero.good,.rs-score.good{--c:#30a46c;--c-soft:#f2fbf6;--c-ring:#d3f0df}
+.rs-score{flex:none;display:flex;align-items:baseline;gap:1px;padding:6px 12px;border-radius:12px;background:var(--c-soft);border:1px solid var(--c-ring);color:var(--c);font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rs-score small{font-size:13px;font-weight:600;color:#64748b}
+@media (max-width:480px){.fc-hero{flex-direction:column;text-align:center;gap:14px}.fc-verdict{align-self:center}.fc-sum{width:100%}.fc-chips{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.fc-ring .val,.fc-part i s{transition:none}}
+.fc-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px}
+.fc-list li{display:flex;align-items:flex-start;gap:10px;padding:9px 12px}
+.fc-list li+li{border-top:1px solid var(--line)}
+.fc-m{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;margin-top:1px}
+.fc-list .ok .fc-m{background:#e9f6ef;color:#30a46c}
+.fc-list .no .fc-m{background:#fdecec;color:#e5484d}
+.fc-list .maybe .fc-m{background:#fdf3e7;color:#d9822b}
+.fc-t{flex:1;min-width:0;font-size:14.5px;color:#1e293b;line-height:1.4}
+.fc-t small{font-size:12px;color:#94a3b8}
+.fc-t em{display:block;font-style:normal;font-size:13.5px;color:#64748b;margin-top:1px}
+.fc-p{flex:none;font-size:13px;color:#64748b;font-variant-numeric:tabular-nums;margin-top:2px}
+.fc-list .ok .fc-t{color:#475569}
+.rm-actions{display:flex;justify-content:flex-end;gap:8px;padding:16px 20px 20px}
+.rm-actions .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:600px){.rs-btns{width:100%}.res-strip .btn{flex:1;justify-content:center}.rm-actions{flex-direction:column-reverse}.rm-actions .btn{width:100%;justify-content:center}}
 
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:calc(100% - 40px)}
 footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
@@ -346,41 +435,73 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-
 .narrow > .steps-card{margin-bottom:18px}
 .req{color:var(--err);font-weight:700}
 .req-note{margin:0 0 10px;font-size:14px;color:var(--muted)}
-.slots{display:flex;flex-direction:column;gap:14px}
-.slot{display:flex;flex-direction:column;gap:14px;padding:20px 22px;border-left:5px solid var(--line);transition:border-color .2s}
-.slot.has-file{border-color:#bbf7d0;border-left-color:var(--ok)}
-.slot.bad{border-color:#fecaca;border-left-color:var(--err)}
-.slot-h{display:flex;align-items:center;gap:14px}
-.slot-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--primary);display:grid;place-items:center;font-weight:700;transition:background .2s}
+.slots{display:flex;flex-direction:column;gap:12px}
+.slot{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.04);transition:border-color .2s,box-shadow .2s}
+.slot.has-file{border-color:#bbf7d0}
+.slot.bad{border-color:#fecaca}
+.slot-h{display:flex;align-items:center;gap:12px}
+.slot-n{flex:none;width:32px;height:32px;border-radius:12px;background:var(--tint);color:var(--primary);display:grid;place-items:center;font-weight:800;transition:background .2s}
 .slot.has-file .slot-n{background:var(--ok);color:#fff}
 .slot.bad .slot-n{background:var(--err);color:#fff}
 .slot-t{flex:1;min-width:0}
 .slot-t h3{font-size:17px;margin:0}
-.slot-t p{margin:2px 0 0;color:var(--muted);font-size:14px}
-.slot .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px 18px;border-radius:12px}
-.drop-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:26px}
-.drop-txt{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slot-t p{margin:1px 0 0;color:var(--muted);font-size:14px}
+.slot .drop{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;text-align:left;padding:16px 18px;border-radius:12px}
+.drop-ic{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(30,58,138,.10);display:grid;place-items:center;font-size:23px;transition:transform .15s}
+.slot .drop:hover .drop-ic,.slot .drop.over .drop-ic{transform:translateY(-2px)}
+.drop-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .drop-txt b{font-size:15.5px}
 .drop-txt small{margin:0;font-size:13px}
-.drop-btn{flex:none;font-weight:700;font-size:14px;color:var(--primary);background:#fff;border:1px solid #bcd0ff;border-radius:10px;padding:9px 16px}
-.slot .drop:hover .drop-btn{background:var(--primary);color:#fff;border-color:var(--primary)}
-.slot .filebox{flex-wrap:nowrap;background:var(--ok-soft);border-color:#bbf7d0;padding:12px 14px}
-.slot.bad .filebox{border-color:#fecaca;background:var(--err-soft)}
-.slot .filebox .preview{width:52px;height:52px}
-.slot .filebox .btn{flex:none;padding:9px 14px;font-size:14px}
-.slot-ok{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--ok)}
-.submit-bar{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 18px}
+.slot .filebox{flex-wrap:nowrap;gap:8px;background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:6px 8px 6px 6px}
+.slot.bad .filebox{border-color:#fecaca;background:#fffafa}
+.fb-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:4px;margin:0;border:0;border-radius:10px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.fb-open:hover{background:var(--tint)}
+.fb-open:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.slot .filebox .preview{width:56px;height:56px;border-radius:10px;background:#f1f5f9;transition:transform .15s}
+.fb-open:hover .preview{transform:scale(1.04)}
+.fb-open .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fb-open .name{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+.fb-open .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;color:var(--muted);font-size:13px}
+.view-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary-2);font-size:13.5px;font-weight:700}
+.view-link svg{width:16px;height:16px}
+.fb-open:hover .view-link{text-decoration:underline}
+.ftype{display:grid;place-items:center;width:38px;height:46px;border-radius:6px;background:#fff;border:1px solid #fecaca;color:#dc2626;font:800 12px/1 system-ui,sans-serif;letter-spacing:.5px;box-shadow:inset 0 -14px 0 #fef2f2}
+.ftype.big{width:84px;height:100px;font-size:20px;border-radius:10px}
+.icon-btn{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:transparent;color:#64748b;display:grid;place-items:center;cursor:pointer;transition:all .15s}
+.icon-btn:hover{background:#f1f5f9;color:var(--text,#0f172a)}
+.icon-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.icon-btn.del{color:#dc2626;background:#fef2f2;border-color:#fecaca}
+.icon-btn.del:hover{background:#dc2626;border-color:#b91c1c;color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.35)}
+.slot-ok{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--ok)}
+/* document viewer */
+body.noscroll{overflow:hidden}
+.viewer{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;animation:vfade .15s ease-out}
+@keyframes vfade{from{opacity:0}}
+.viewer-box{width:min(980px,100%);height:min(92vh,1100px);background:#fff;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:vpop .18s ease-out}
+@keyframes vpop{from{transform:translateY(10px) scale(.98)}}
+.viewer-h{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.viewer-ti{flex:1;min-width:0;display:flex;flex-direction:column}
+.viewer-ti b{font-size:16.5px}
+.viewer-ti small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-body{flex:1;min-height:0;background:#e2e8f0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.viewer-body img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.viewer-body.zoomed{display:block}
+.viewer-body.zoomed img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+.viewer-body iframe{width:100%;height:100%;border:0;background:#fff}
+.viewer-none{text-align:center;padding:24px;max-width:420px;color:#334155}
+.viewer-none .ftype{margin:0 auto 14px}
+.viewer-foot{padding:8px 16px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.submit-bar{display:flex;align-items:center;gap:16px;margin-top:12px;padding:12px 16px}
 .submit-bar[hidden]{display:none}
 .progress{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
 .progress.all{color:var(--ok)}
 .pbar{flex:none;width:90px;height:8px;border-radius:99px;background:#e8edf5;overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--primary-2);border-radius:99px;transition:width .3s}
 .progress.all .pbar i{background:var(--ok)}
-.result{margin-top:16px}
 .fail-list{margin:4px 0 8px;padding-left:20px}
 .fail-list li{margin:4px 0}
 .doc-list small{color:var(--muted);font-size:13.5px}
-@media (max-width:600px){.slot{padding:16px}.drop-btn{display:none}.slot .filebox{flex-wrap:wrap}.slot .filebox .btn{width:100%;justify-content:center}.submit-bar{flex-wrap:wrap;gap:12px}.progress{order:-1;flex-basis:100%}.submit-bar .btn.primary{flex:1;justify-content:center}}
+@media (max-width:600px){.slot{padding:16px}.slot .filebox .preview{width:48px;height:48px}.fb-open{gap:10px}.slot .drop{flex-direction:column;text-align:center}.drop-txt{align-items:center}.viewer{padding:0}.viewer-box{height:100%;border-radius:0}.submit-bar{flex-wrap:wrap;gap:12px}.progress{order:-1;flex-basis:100%}.submit-bar .btn.primary{flex:1;justify-content:center}}
 .hero .wrap{text-align:center}
 .hero h1{font-size:34px}
 .hero .search{max-width:760px;margin:0 auto;padding:8px}
@@ -411,6 +532,11 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-
 <footer><div class="wrap" id="foot-note"></div></footer>
 <button class="stop-pill" id="stop" type="button" hidden></button>
 
+<script src="letters_model.js"></script>
+<script src="namecheck.js"></script>
+<script src="formcheck.js"></script>
+<script src="formcheck_model.js"></script>
+<script src="digits_model.js"></script>
 <script>
 /* =====================================================================
    SCHEME DATA (static snapshot, taken from myScheme on 2026-12-17).
@@ -690,23 +816,128 @@ const CHECK_STATUS = [
 ];
 
 const UPLOAD_RULES = { exts:['pdf','jpg','jpeg','png'], maxBytes: 5 * 1024 * 1024 };
-const FAIL_REASONS = [
-  'Missing applicant signature on page 1',
-  'Image resolution below 300 DPI (illegible)',
-  'Document name does not match citizen record'
-];
 const UIDAI_URL = 'https://myaadhaar.uidai.gov.in';
 
-/* ---------- Verification engine placeholder ----------
-   The automated validation model is not built yet.
-   Replace the body of this function with the real engine call.
-   It must resolve to { ok: true } or { ok: false, reason: string },
-   where reason is one of FAIL_REASONS (English; translated on display). */
-async function verifyDocument(file) {
-  await new Promise(r => setTimeout(r, 1500));
-  // Demo rule until the real engine exists: a file whose name contains "fail" fails.
-  if (/fail/i.test(file.name)) return { ok: false, reason: FAIL_REASONS[Math.floor(Math.random() * FAIL_REASONS.length)] };
-  return { ok: true };
+/* ---------- Name check engine ----------
+   Reads the student's name printed on the 10th certificate and the name written in the
+   "Full Name" boxes of the application form, then compares them with the official rule:
+   the same letters in the same order, exactly one blank box between words (case ignored).
+   Everything runs in this browser: the files are never uploaded. The text reader
+   (Tesseract.js) is fetched from the jsDelivr CDN the first time it is needed; handwritten
+   letters are read by the small letter model in letters_model.js. */
+const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+let ocrPromise = null;
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true; s.onload = ok; s.onerror = () => fail(new Error('load ' + src));
+    document.head.appendChild(s);
+  });
+}
+function toCanvas(img) {
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const d = img.data instanceof Uint8ClampedArray ? img.data : new Uint8ClampedArray(img.data.buffer, img.data.byteOffset, img.data.byteLength);
+  c.getContext('2d').putImageData(new ImageData(d, img.width, img.height), 0, 0);
+  return c;
+}
+function getOcr() {
+  if (ocrPromise) return ocrPromise;
+  ocrPromise = (async () => {
+    if (!window.Tesseract) await loadScript(TESSERACT_URL);
+    const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const page = await Tesseract.createWorker('eng', 1);
+    const line = await Tesseract.createWorker('eng', 1);
+    await line.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: LETTERS + ' .' });
+    const digits = await Tesseract.createWorker('eng', 1);
+    await digits.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789' });
+    const words = data => {
+      const out = []; let li = 0;
+      for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) {
+        li++; for (const w of l.words) out.push({ text: w.text, conf: w.confidence, bbox: w.bbox, line: li });
+      }
+      return out;
+    };
+    return {
+      page: async img => words((await page.recognize(toCanvas(img), {}, { blocks: true })).data),
+      line: async img => { const d = (await line.recognize(toCanvas(img))).data; return { text: d.text, conf: d.confidence }; },
+      digits: async img => { const d = (await digits.recognize(toCanvas(img))).data; return { text: d.text.trim(), conf: d.confidence }; },
+      // only used if the letter model failed to load
+      char: async img => { const d = (await line.recognize(toCanvas(img))).data; return { text: d.text.trim(), conf: d.confidence }; }
+    };
+  })();
+  ocrPromise.catch(() => { ocrPromise = null; });   // allow a retry, e.g. after going back online
+  return ocrPromise;
+}
+// a picture file -> {width, height, data RGBA}, upright (phone photos) and at most 2000 px wide
+async function fileToImage(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, 2000 / bmp.width), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(bmp, 0, 0, w, h); bmp.close && bmp.close();
+  const d = g.getImageData(0, 0, w, h);
+  return { width: w, height: h, data: d.data };
+}
+/* Runs one step of the name check on a picture file. Problems that are not about the document
+   itself come back as { ok: false, match: null, reason: 'pdf' | 'load_failed' | 'error' }. */
+async function runCheck(file, step) {
+  if (!/\.(jpe?g|png)$/i.test(file.name)) return { ok: false, match: null, reason: 'pdf' };
+  let ocr;
+  try { ocr = await getOcr(); } catch (e) { return { ok: false, match: null, reason: 'load_failed' }; }
+  try { return await step(await fileToImage(file), ocr); }
+  catch (e) { console.error(e); return { ok: false, match: null, reason: 'error' }; }
+}
+// step 1 -> { ok, reason, name }: is it a 10th certificate, and the name printed on it
+const checkCertFile = file => runCheck(file, (img, ocr) => NameCheck.checkCertificate(img, ocr));
+// step 2 -> { match, reason, formName, unsure, full }: is it the form, does its name match, and
+// `full`: every official check with the score out of 100 (formcheck.js, trained on the dataset)
+const checkFormFile = (file, certName) => runCheck(file, async (img, ocr) => {
+  const m = await NameCheck.checkForm(img, certName, ocr);
+  if (m.reason === 'is_certificate' || m.reason === 'not_form' || !m.form || !window.FormCheck || !window.FormCheckModel) return m;
+  m.certName = m.certName || certName;
+  try { m.full = await fullCheck(img, m, ocr); } catch (e) { console.error(e); }
+  return m;
+});
+// fills the score ring and bars, and counts the number up (instantly when the user prefers less motion)
+function animateScore(root, instant) {
+  const ring = root.querySelector('.fc-ring .val'), num = root.querySelector('.fc-num b');
+  if (!ring) return;
+  const still = instant || matchMedia('(prefers-reduced-motion: reduce)').matches, n = +num.dataset.n;
+  if (instant) {
+    ring.style.transition = 'none'; ring.style.strokeDashoffset = ring.dataset.off;
+    root.querySelectorAll('.fc-part s').forEach(s => { s.style.transition = 'none'; s.style.width = s.dataset.w + '%'; });
+    return;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ring.style.strokeDashoffset = ring.dataset.off;
+    root.querySelectorAll('.fc-part s').forEach(s => { s.style.width = s.dataset.w + '%'; });
+  }));
+  if (still) return;
+  const t0 = performance.now(), step = now => {
+    const k = Math.min(1, (now - t0) / 1000);
+    num.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  num.textContent = '0'; requestAnimationFrame(step);
+}
+async function fullCheck(img, m, ocr) {
+  const form = m.form, src = form.rotated ? NameCheck._internal.rotate180(img) : img;
+  const s = src.width / (form.pageW || src.width);
+  const words = (form.pageWords || []).map(w => ({ text: w.text, conf: w.conf, bbox: { x0: w.bbox.x0 * s, y0: w.bbox.y0 * s, x1: w.bbox.x1 * s, y1: w.bbox.y1 * s } }));
+  const a = FormCheck.align(words, FormCheckModel.anchors, src.width, src.height);
+  if (!a || a.used < 12) return { status: 'reupload', score: 0, checks: [] };
+  const page = FormCheck.rectify(src, a.H);
+  // the Full Name read again on the aligned page (letters found from the ink, letter by letter): more
+  // reliable than finding the row in the raw photo; the first reading stays when this one finds nothing
+  if (m.certName && NameCheck.readStrip && FormCheck.nameStrip) {
+    const st = FormCheck.nameStrip(page), f = NameCheck.readStrip(st.R, st.boxW);
+    if (f.ok) Object.assign(m, NameCheck.compare(m.certName, f), { formName: f.text });
+  }
+  const feats = FormCheck.measure(page);
+  const net = window.FormCheckDigits && (fullCheck.net = fullCheck.net || NameCheck._internal.decodeNet(window.FormCheckDigits));
+  const digitNet = net ? mask => NameCheck._internal.runNet(net, mask) : null;
+  const date = await FormCheck.readDate(page, ocr, digitNet);
+  const content = FormCheck.checkContent(page);
+  return FormCheck.evaluate(feats, FormCheckModel, { name: m.match, nameReason: m.reason, date, content, today: new Date() });
 }
 
 /* =====================================================================
@@ -1656,15 +1887,40 @@ Object.assign(DATA.te, {
 Object.assign(DATA.hi, { 'Online':'ऑनलाइन', 'Offline':'ऑफ़लाइन', 'Central':'केंद्रीय', 'State/ UT':'राज्य/केंद्र शासित प्रदेश', 'Central Sector Scheme':'केंद्रीय क्षेत्र योजना', 'Centrally Sponsored Scheme':'केंद्र प्रायोजित योजना' });
 Object.assign(DATA.te, { 'Online':'ఆన్‌లైన్', 'Offline':'ఆఫ్‌లైన్', 'Central':'కేంద్ర', 'State/ UT':'రాష్ట్రం/కేంద్రపాలిత ప్రాంతం', 'Central Sector Scheme':'కేంద్ర రంగ పథకం', 'Centrally Sponsored Scheme':'కేంద్ర ప్రాయోజిత పథకం' });
 /* Address update now asks for the 10th certificate and the application form. */
-Object.assign(UI.en, {"uploadDoc": "Upload documents", "uploadTitle": "Upload your documents", "uploadSub": "Upload both documents below.", "docCert": "10th Certificate", "docCertHint": "Class 10 pass certificate or marks memo", "docForm": "Original Application Form", "docFormHint": "The filled and signed application form", "added": "Added", "verified": "Documents verified", "verifiedMsg": "Your 10th certificate and application form have been verified. Structure, signature, and legibility criteria satisfied.", "m1d": "Upload your 10th certificate and the original application form.", "docsTitle": "Documents required", "reupload": "Re-upload documents"});
-Object.assign(UI.hi, {"uploadDoc": "दस्तावेज़ अपलोड करें", "uploadTitle": "अपने दस्तावेज़ अपलोड करें", "uploadSub": "नीचे दोनों दस्तावेज़ अपलोड करें।", "docCert": "10वीं का प्रमाणपत्र", "docCertHint": "कक्षा 10 का उत्तीर्ण प्रमाणपत्र या अंकपत्र", "docForm": "मूल आवेदन पत्र", "docFormHint": "भरा हुआ और हस्ताक्षरित आवेदन पत्र", "added": "जोड़ा गया", "verified": "दस्तावेज़ सत्यापित", "verifiedMsg": "आपके 10वीं के प्रमाणपत्र और आवेदन पत्र का सत्यापन हो गया है। संरचना, हस्ताक्षर और पठनीयता के मानदंड पूरे हुए।", "m1d": "अपना 10वीं का प्रमाणपत्र और मूल आवेदन पत्र अपलोड करें।", "docsTitle": "आवश्यक दस्तावेज़", "reupload": "दस्तावेज़ फिर से अपलोड करें"});
-Object.assign(UI.te, {"uploadDoc": "పత్రాలు అప్‌లోడ్", "uploadTitle": "మీ పత్రాలను అప్‌లోడ్ చేయండి", "uploadSub": "దిగువ రెండు పత్రాలను అప్‌లోడ్ చేయండి.", "docCert": "10వ తరగతి సర్టిఫికెట్", "docCertHint": "10వ తరగతి ఉత్తీర్ణత సర్టిఫికెట్ లేదా మార్కుల మెమో", "docForm": "అసలు దరఖాస్తు ఫారం", "docFormHint": "నింపి సంతకం చేసిన దరఖాస్తు ఫారం", "added": "జోడించబడింది", "verified": "పత్రాలు ధృవీకరించబడ్డాయి", "verifiedMsg": "మీ 10వ తరగతి సర్టిఫికెట్ మరియు దరఖాస్తు ఫారం ధృవీకరించబడ్డాయి. నిర్మాణం, సంతకం మరియు స్పష్టత ప్రమాణాలు నెరవేరాయి.", "m1d": "మీ 10వ తరగతి సర్టిఫికెట్ మరియు అసలు దరఖాస్తు ఫారంను అప్‌లోడ్ చేయండి.", "docsTitle": "అవసరమైన పత్రాలు", "reupload": "పత్రాలను మళ్లీ అప్‌లోడ్ చేయండి"});
+Object.assign(UI.en, {"uploadDoc": "Upload documents", "uploadTitle": "Upload your documents", "uploadSub": "First your 10th certificate, then the application form.", "docCert": "10th Certificate", "docCertHint": "Class 10 pass certificate or marks memo", "docForm": "Original Application Form", "docFormHint": "The filled and signed application form", "added": "Added", "verified": "Documents verified", "verifiedMsg": "Your 10th certificate and application form have been verified. Structure, signature, and legibility criteria satisfied.", "m1d": "Upload your 10th certificate and the original application form.", "docsTitle": "Documents required", "reupload": "Re-upload documents"});
+Object.assign(UI.hi, {"uploadDoc": "दस्तावेज़ अपलोड करें", "uploadTitle": "अपने दस्तावेज़ अपलोड करें", "uploadSub": "पहले अपना 10वीं प्रमाणपत्र, फिर आवेदन पत्र।", "docCert": "10वीं का प्रमाणपत्र", "docCertHint": "कक्षा 10 का उत्तीर्ण प्रमाणपत्र या अंकपत्र", "docForm": "मूल आवेदन पत्र", "docFormHint": "भरा हुआ और हस्ताक्षरित आवेदन पत्र", "added": "जोड़ा गया", "verified": "दस्तावेज़ सत्यापित", "verifiedMsg": "आपके 10वीं के प्रमाणपत्र और आवेदन पत्र का सत्यापन हो गया है। संरचना, हस्ताक्षर और पठनीयता के मानदंड पूरे हुए।", "m1d": "अपना 10वीं का प्रमाणपत्र और मूल आवेदन पत्र अपलोड करें।", "docsTitle": "आवश्यक दस्तावेज़", "reupload": "दस्तावेज़ फिर से अपलोड करें"});
+Object.assign(UI.te, {"uploadDoc": "పత్రాలు అప్‌లోడ్", "uploadTitle": "మీ పత్రాలను అప్‌లోడ్ చేయండి", "uploadSub": "ముందు మీ 10వ తరగతి సర్టిఫికెట్, తర్వాత దరఖాస్తు ఫారం.", "docCert": "10వ తరగతి సర్టిఫికెట్", "docCertHint": "10వ తరగతి ఉత్తీర్ణత సర్టిఫికెట్ లేదా మార్కుల మెమో", "docForm": "అసలు దరఖాస్తు ఫారం", "docFormHint": "నింపి సంతకం చేసిన దరఖాస్తు ఫారం", "added": "జోడించబడింది", "verified": "పత్రాలు ధృవీకరించబడ్డాయి", "verifiedMsg": "మీ 10వ తరగతి సర్టిఫికెట్ మరియు దరఖాస్తు ఫారం ధృవీకరించబడ్డాయి. నిర్మాణం, సంతకం మరియు స్పష్టత ప్రమాణాలు నెరవేరాయి.", "m1d": "మీ 10వ తరగతి సర్టిఫికెట్ మరియు అసలు దరఖాస్తు ఫారంను అప్‌లోడ్ చేయండి.", "docsTitle": "అవసరమైన పత్రాలు", "reupload": "పత్రాలను మళ్లీ అప్‌లోడ్ చేయండి"});
+/* name check */
+Object.assign(UI.en, {"verifiedMsg": "The name on your application form matches the name on your 10th certificate.", "verifying": "Checking names…", "readingNote": "Reading both documents on this device. The first check also downloads the text reader (about 15 MB), so it can take up to a minute.", "namesTitle": "Name check", "nameOnCert": "10th certificate", "nameOnForm": "Application form", "notRead": "(not read)", "nameNoMatch": "Names do not match", "nameUnsure": "Names could not be checked", "nr_match": "The names match.", "nr_matchUnsure": "The names match. Some handwritten letters were hard to read; the officer may check them again.", "nr_two_blank_boxes": "More than one blank box is left between words. Leave exactly one empty box between words.", "nr_words_joined": "A blank box is missing between words. Leave one empty box between words.", "nr_extra_space": "A word is split by a blank box. Write each word without gaps.", "nr_space_misplaced": "The blank box between words is in the wrong place.", "nr_order_swapped": "The words of the name are in a different order from the 10th certificate.", "nr_part_missing": "Part of the name on the 10th certificate is missing on the form.", "nr_spelling_different": "The spelling of the name differs from the 10th certificate.", "nr_unclear": "The handwritten name on the form could not be read clearly. Upload a clearer, well-lit photo of the form.", "nr_certificate_unreadable": "The name on the 10th certificate could not be read. Upload a clear, straight photo of the certificate.", "nr_form_unreadable": "The \"Full Name\" boxes on the form could not be found. Upload a clear photo of the whole first page of the form.", "nr_pdf": "The name check needs photos. Please upload both documents as JPG or PNG images.", "nr_load_failed": "The text reader could not be downloaded. Check your internet connection and try again.", "nr_error": "Something went wrong while reading the documents. Please try again.", "fixName": "Write the name on the form exactly as on the 10th certificate, then upload the form again.", "retry": "Try again"});
+Object.assign(UI.hi, {"verifiedMsg": "आपके आवेदन पत्र पर लिखा नाम आपके 10वीं के प्रमाणपत्र के नाम से मेल खाता है।", "verifying": "नाम जाँचे जा रहे हैं…", "readingNote": "दोनों दस्तावेज़ इसी डिवाइस पर पढ़े जा रहे हैं। पहली जाँच में टेक्स्ट रीडर (लगभग 15 MB) भी डाउनलोड होता है, इसलिए एक मिनट तक लग सकता है।", "namesTitle": "नाम की जाँच", "nameOnCert": "10वीं का प्रमाणपत्र", "nameOnForm": "आवेदन पत्र", "notRead": "(पढ़ा नहीं गया)", "nameNoMatch": "नाम मेल नहीं खाते", "nameUnsure": "नाम जाँचे नहीं जा सके", "nr_match": "नाम मेल खाते हैं।", "nr_matchUnsure": "नाम मेल खाते हैं। हाथ से लिखे कुछ अक्षर साफ़ नहीं पढ़े गए; अधिकारी इन्हें फिर से जाँच सकते हैं।", "nr_two_blank_boxes": "शब्दों के बीच एक से अधिक खाली खाना छोड़ा गया है। शब्दों के बीच ठीक एक खाली खाना छोड़ें।", "nr_words_joined": "शब्दों के बीच खाली खाना नहीं छोड़ा गया है। शब्दों के बीच एक खाली खाना छोड़ें।", "nr_extra_space": "एक शब्द खाली खाने से टूट गया है। हर शब्द बिना खाली खाने के लिखें।", "nr_space_misplaced": "शब्दों के बीच का खाली खाना गलत जगह पर है।", "nr_order_swapped": "नाम के शब्द 10वीं के प्रमाणपत्र से अलग क्रम में हैं।", "nr_part_missing": "10वीं के प्रमाणपत्र वाले नाम का एक भाग फ़ॉर्म पर नहीं है।", "nr_spelling_different": "नाम की वर्तनी 10वीं के प्रमाणपत्र से अलग है।", "nr_unclear": "फ़ॉर्म पर हाथ से लिखा नाम साफ़ नहीं पढ़ा जा सका। फ़ॉर्म की साफ़ और अच्छी रोशनी वाली फ़ोटो अपलोड करें।", "nr_certificate_unreadable": "10वीं के प्रमाणपत्र पर नाम नहीं पढ़ा जा सका। प्रमाणपत्र की साफ़ और सीधी फ़ोटो अपलोड करें।", "nr_form_unreadable": "फ़ॉर्म पर \"Full Name\" के खाने नहीं मिले। फ़ॉर्म के पूरे पहले पन्ने की साफ़ फ़ोटो अपलोड करें।", "nr_pdf": "नाम की जाँच के लिए फ़ोटो चाहिए। दोनों दस्तावेज़ JPG या PNG फ़ोटो के रूप में अपलोड करें।", "nr_load_failed": "टेक्स्ट रीडर डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें।", "nr_error": "दस्तावेज़ पढ़ते समय कुछ गड़बड़ हुई। कृपया फिर से प्रयास करें।", "fixName": "फ़ॉर्म पर नाम ठीक वैसे ही लिखें जैसा 10वीं के प्रमाणपत्र पर है, फिर फ़ॉर्म दोबारा अपलोड करें।", "retry": "फिर से प्रयास करें"});
+Object.assign(UI.te, {"verifiedMsg": "మీ దరఖాస్తు ఫారంలోని పేరు మీ 10వ తరగతి సర్టిఫికెట్‌లోని పేరుతో సరిపోలింది.", "verifying": "పేర్లను తనిఖీ చేస్తోంది…", "readingNote": "రెండు పత్రాలను ఈ పరికరంలోనే చదువుతోంది. మొదటి తనిఖీలో టెక్స్ట్ రీడర్ (సుమారు 15 MB) కూడా డౌన్‌లోడ్ అవుతుంది, కాబట్టి ఒక నిమిషం వరకు పట్టవచ్చు.", "namesTitle": "పేరు తనిఖీ", "nameOnCert": "10వ తరగతి సర్టిఫికెట్", "nameOnForm": "దరఖాస్తు ఫారం", "notRead": "(చదవలేదు)", "nameNoMatch": "పేర్లు సరిపోలలేదు", "nameUnsure": "పేర్లను తనిఖీ చేయలేకపోయాం", "nr_match": "పేర్లు సరిపోలాయి.", "nr_matchUnsure": "పేర్లు సరిపోలాయి. చేతిరాతలోని కొన్ని అక్షరాలు స్పష్టంగా చదవలేకపోయాం; అధికారి వాటిని మళ్లీ తనిఖీ చేయవచ్చు.", "nr_two_blank_boxes": "పదాల మధ్య ఒకటి కంటే ఎక్కువ ఖాళీ గడులు వదిలారు. పదాల మధ్య సరిగ్గా ఒక ఖాళీ గడి వదలండి.", "nr_words_joined": "పదాల మధ్య ఖాళీ గడి లేదు. పదాల మధ్య ఒక ఖాళీ గడి వదలండి.", "nr_extra_space": "ఒక పదం ఖాళీ గడితో విడిపోయింది. ప్రతి పదాన్ని ఖాళీ లేకుండా రాయండి.", "nr_space_misplaced": "పదాల మధ్య ఖాళీ గడి తప్పు స్థానంలో ఉంది.", "nr_order_swapped": "పేరులోని పదాలు 10వ తరగతి సర్టిఫికెట్ కంటే వేరే క్రమంలో ఉన్నాయి.", "nr_part_missing": "10వ తరగతి సర్టిఫికెట్‌లోని పేరులో ఒక భాగం ఫారంలో లేదు.", "nr_spelling_different": "పేరు స్పెల్లింగ్ 10వ తరగతి సర్టిఫికెట్‌కు భిన్నంగా ఉంది.", "nr_unclear": "ఫారంలో చేతితో రాసిన పేరు స్పష్టంగా చదవలేకపోయాం. ఫారం యొక్క స్పష్టమైన, మంచి వెలుతురులో తీసిన ఫోటో అప్‌లోడ్ చేయండి.", "nr_certificate_unreadable": "10వ తరగతి సర్టిఫికెట్‌లో పేరు చదవలేకపోయాం. సర్టిఫికెట్ యొక్క స్పష్టమైన, నేరుగా తీసిన ఫోటో అప్‌లోడ్ చేయండి.", "nr_form_unreadable": "ఫారంలో \"Full Name\" గడులు కనిపించలేదు. ఫారం మొదటి పేజీ మొత్తం స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.", "nr_pdf": "పేరు తనిఖీకి ఫోటోలు అవసరం. రెండు పత్రాలను JPG లేదా PNG చిత్రాలుగా అప్‌లోడ్ చేయండి.", "nr_load_failed": "టెక్స్ట్ రీడర్ డౌన్‌లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.", "nr_error": "పత్రాలను చదువుతున్నప్పుడు సమస్య వచ్చింది. దయచేసి మళ్లీ ప్రయత్నించండి.", "fixName": "ఫారంలో పేరును 10వ తరగతి సర్టిఫికెట్‌లో ఉన్నట్లే రాసి, ఫారంను మళ్లీ అప్‌లోడ్ చేయండి.", "retry": "మళ్లీ ప్రయత్నించండి"});
 Object.assign(UI.en, {"required": "Required", "reqNote": "Both documents are required.", "addedCount": "{n} of {total} documents added"});
 Object.assign(UI.hi, {"required": "आवश्यक", "reqNote": "दोनों दस्तावेज़ आवश्यक हैं।", "addedCount": "{total} में से {n} दस्तावेज़ जोड़े गए"});
 Object.assign(UI.te, {"required": "తప్పనిసరి", "reqNote": "రెండు పత్రాలు తప్పనిసరి.", "addedCount": "{total}లో {n} పత్రాలు జోడించబడ్డాయి"});
 Object.assign(UI.en, {"choose": "Choose file"});
 Object.assign(UI.hi, {"choose": "फ़ाइल चुनें"});
 Object.assign(UI.te, {"choose": "ఫైల్ ఎంచుకోండి"});
+Object.assign(UI.en, { resMatch:'Names match', resNoMatch:"Names don't match", resUnsure:"Couldn't check names", viewResult:'View', sr_match:'Both names are the same.', sr_matchUnsure:'Names match. Some letters were unclear.', sr_two_blank_boxes:'Leave only one blank box between words.', sr_words_joined:'Leave one blank box between words.', sr_extra_space:"Don't leave gaps inside a word.", sr_space_misplaced:'A blank box is in the wrong place.', sr_order_swapped:'The words are in a different order.', sr_part_missing:'Part of the name is missing.', sr_spelling_different:'The spelling is different.', sr_unclear:'Handwriting is unclear. Upload a clearer photo.', sr_certificate_unreadable:"Couldn't read the certificate. Upload a clearer photo.", sr_form_unreadable:'Name boxes not found. Upload a clear photo of the form.', sr_pdf:'Please upload photos (JPG or PNG).', sr_load_failed:"Couldn't load the reader. Check your internet.", sr_error:'Something went wrong. Try again.' });
+Object.assign(UI.en, { resWrong:'Wrong document', resNext:'Next, finish your update on the UIDAI portal.', tip_name:'Correct the name on the form and upload it again.', sr_not_certificate:'This is not a 10th certificate.', sr_not_form:'This is not the application form.', sr_swapped:'The two documents are in the wrong boxes.', tip_not_certificate:'Upload your 10th certificate in the first box.', tip_not_form:'Upload the filled application form in the second box.', tip_swapped:'Put each document in its own box.' });
+Object.assign(UI.en, { next:'Next', checkingCert:'Checking certificate…', stepOf:'Step {n} of 2', nameFound:'Name', ds_cert:'Upload and check', ds_form:'Upload and match name', resCertUnsure:"Couldn't read the name", sr_is_form:'This is the application form.', tip_is_form:'Upload your 10th certificate first. The form comes next.', sr_is_certificate:'This is the 10th certificate.', tip_is_certificate:'Upload the filled application form here.', tip_not_certificate:'Upload your 10th certificate here.', tip_not_form:'Upload the filled application form here.', sr_certificate_unreadable:'Upload a clear, straight photo of the certificate.' });
+Object.assign(UI.en, { howFix:'How to fix:', viewDoc:'Tap to view', viewTitle:'View document', del:'Delete', closeV:'Close', noPreview:'Preview is not available for this file type. Please upload a PDF, JPG or PNG file.', zoomHint:'Click the image to zoom in or out' });
+Object.assign(UI.hi, { resMatch:'नाम मेल खाते हैं', resNoMatch:'नाम मेल नहीं खाते', resUnsure:'नाम जाँच नहीं हो सकी', viewResult:'देखें', sr_match:'दोनों नाम एक जैसे हैं।', sr_matchUnsure:'नाम मेल खाते हैं। कुछ अक्षर अस्पष्ट थे।', sr_two_blank_boxes:'शब्दों के बीच केवल एक खाली बॉक्स छोड़ें।', sr_words_joined:'शब्दों के बीच एक खाली बॉक्स छोड़ें।', sr_extra_space:'शब्द के अंदर खाली जगह न छोड़ें।', sr_space_misplaced:'खाली बॉक्स गलत जगह पर है।', sr_order_swapped:'नाम के शब्दों का क्रम अलग है।', sr_part_missing:'नाम का कुछ हिस्सा छूट गया है।', sr_spelling_different:'नाम की वर्तनी अलग है।', sr_unclear:'लिखावट अस्पष्ट है। साफ़ फ़ोटो अपलोड करें।', sr_certificate_unreadable:'प्रमाणपत्र पढ़ा नहीं जा सका। साफ़ फ़ोटो अपलोड करें।', sr_form_unreadable:'नाम के बॉक्स नहीं मिले। फ़ॉर्म की साफ़ फ़ोटो अपलोड करें।', sr_pdf:'कृपया फ़ोटो (JPG या PNG) अपलोड करें।', sr_load_failed:'रीडर लोड नहीं हुआ। इंटरनेट जाँचें।', sr_error:'कुछ गलत हुआ। फिर से कोशिश करें।' });
+Object.assign(UI.hi, { resWrong:'गलत दस्तावेज़', resNext:'आगे, UIDAI पोर्टल पर अपडेट पूरा करें।', tip_name:'फ़ॉर्म पर नाम ठीक करें और फिर से अपलोड करें।', sr_not_certificate:'यह 10वीं का प्रमाणपत्र नहीं है।', sr_not_form:'यह आवेदन पत्र नहीं है।', sr_swapped:'दोनों दस्तावेज़ गलत बॉक्स में हैं।', tip_not_certificate:'पहले बॉक्स में अपना 10वीं प्रमाणपत्र अपलोड करें।', tip_not_form:'दूसरे बॉक्स में भरा हुआ आवेदन पत्र अपलोड करें।', tip_swapped:'हर दस्तावेज़ को उसके अपने बॉक्स में रखें।' });
+Object.assign(UI.hi, { next:'आगे', checkingCert:'प्रमाणपत्र जाँचा जा रहा है…', stepOf:'चरण {n} / 2', nameFound:'नाम', ds_cert:'अपलोड और जाँच', ds_form:'अपलोड और नाम मिलान', resCertUnsure:'नाम पढ़ा नहीं जा सका', sr_is_form:'यह आवेदन पत्र है।', tip_is_form:'पहले अपना 10वीं प्रमाणपत्र अपलोड करें। फ़ॉर्म अगले चरण में।', sr_is_certificate:'यह 10वीं का प्रमाणपत्र है।', tip_is_certificate:'यहाँ भरा हुआ आवेदन पत्र अपलोड करें।', tip_not_certificate:'यहाँ अपना 10वीं प्रमाणपत्र अपलोड करें।', tip_not_form:'यहाँ भरा हुआ आवेदन पत्र अपलोड करें।', sr_certificate_unreadable:'प्रमाणपत्र की साफ़, सीधी फ़ोटो अपलोड करें।' });
+Object.assign(UI.hi, { howFix:'कैसे ठीक करें:', viewDoc:'देखने के लिए टैप करें', viewTitle:'दस्तावेज़ देखें', del:'हटाएँ', closeV:'बंद करें', noPreview:'इस प्रकार की फ़ाइल का पूर्वावलोकन उपलब्ध नहीं है। कृपया PDF, JPG या PNG फ़ाइल अपलोड करें।', zoomHint:'ज़ूम करने के लिए चित्र पर क्लिक करें' });
+Object.assign(UI.te, { resMatch:'పేర్లు సరిపోయాయి', resNoMatch:'పేర్లు సరిపోలలేదు', resUnsure:'పేర్లు తనిఖీ చేయలేకపోయాం', viewResult:'చూడండి', sr_match:'రెండు పేర్లు ఒకటే.', sr_matchUnsure:'పేర్లు సరిపోయాయి. కొన్ని అక్షరాలు అస్పష్టంగా ఉన్నాయి.', sr_two_blank_boxes:'పదాల మధ్య ఒక్క ఖాళీ బాక్స్ మాత్రమే వదలండి.', sr_words_joined:'పదాల మధ్య ఒక ఖాళీ బాక్స్ వదలండి.', sr_extra_space:'పదం మధ్యలో ఖాళీ వదలకండి.', sr_space_misplaced:'ఖాళీ బాక్స్ తప్పు చోట ఉంది.', sr_order_swapped:'పేరులోని పదాల క్రమం వేరుగా ఉంది.', sr_part_missing:'పేరులో కొంత భాగం లేదు.', sr_spelling_different:'పేరు స్పెల్లింగ్ వేరుగా ఉంది.', sr_unclear:'చేతిరాత అస్పష్టంగా ఉంది. స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.', sr_certificate_unreadable:'సర్టిఫికెట్ చదవలేకపోయాం. స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.', sr_form_unreadable:'పేరు బాక్సులు కనబడలేదు. ఫారం స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.', sr_pdf:'దయచేసి ఫోటోలు (JPG లేదా PNG) అప్‌లోడ్ చేయండి.', sr_load_failed:'రీడర్ లోడ్ కాలేదు. ఇంటర్నెట్ చూడండి.', sr_error:'ఏదో పొరపాటు జరిగింది. మళ్లీ ప్రయత్నించండి.' });
+Object.assign(UI.te, { resWrong:'తప్పు పత్రం', resNext:'తర్వాత, UIDAI పోర్టల్‌లో అప్‌డేట్ పూర్తి చేయండి.', tip_name:'ఫారంలో పేరు సరిచేసి మళ్లీ అప్‌లోడ్ చేయండి.', sr_not_certificate:'ఇది 10వ తరగతి సర్టిఫికెట్ కాదు.', sr_not_form:'ఇది దరఖాస్తు ఫారం కాదు.', sr_swapped:'రెండు పత్రాలు తప్పు బాక్సుల్లో ఉన్నాయి.', tip_not_certificate:'మొదటి బాక్సులో మీ 10వ తరగతి సర్టిఫికెట్ అప్‌లోడ్ చేయండి.', tip_not_form:'రెండో బాక్సులో నింపిన దరఖాస్తు ఫారం అప్‌లోడ్ చేయండి.', tip_swapped:'ప్రతి పత్రాన్ని దాని బాక్సులో పెట్టండి.' });
+Object.assign(UI.en, {"fcValid": "Form looks correct", "fcRejected": "Form needs changes", "fcUnsure": "Couldn't check everything", "fcReupload": "Photo not clear enough", "fcScore": "Score {n} / 100", "fcTipFix": "Fix the items marked ✗, then upload the form again.", "fcTipUnsure": "Check the items marked ! yourself before you submit.", "fcTipReupload": "Take a clear, straight photo of the whole form in good light.", "fcRecommended": "Recommended", "fc_c01": "Name matches 10th certificate", "fc_c02": "Date of issue (within 3 months)", "fc_c03": "Capital letters, blue or black pen", "fc_c04": "No overwriting", "fc_c05": "All required details filled", "fc_c06": "Your signature or thumb mark", "fc_c07": "Photo pasted correctly", "fc_c08": "Photo cross-signed and stamped", "fc_c09": "Certifier signature and stamp", "fc_c10": "One certifier type ticked", "fc_c11": "All checklist boxes ticked", "fc_c12": "Paper in good condition", "fc_c13": "Dark plain photo background", "fc_c14": "Signatures inside their boxes", "fcw_date_blank": "Date is empty.", "fcw_date_part_blank": "Part of the date is empty.", "fcw_date_unclear": "Couldn't read the date.", "fcw_date_invalid": "This date does not exist.", "fcw_date_future": "Date is in the future.", "fcw_date_expired": "Older than 3 months: get a new one.", "fcw_ink_colour": "Use only blue or black pen.", "fcw_block_letters": "Write one capital letter per box.", "fcw_overwriting": "Some letters are written over.", "fcw_empty": "Some required boxes are empty.", "fcw_category_none": "Tick Resident, NRI or OCI.", "fcw_category_many": "Tick only one of Resident, NRI or OCI.", "fcw_update_not_ticked": "Tick \"Update Request\" only.", "fcw_applicant_signature": "Sign or put your thumb mark in the box.", "fcw_photo_missing": "Paste a recent colour photo.", "fcw_photo_pasted": "Paste the photo straight, inside its box.", "fcw_cross_sign": "The certifier must sign and stamp across the photo edge.", "fcw_certifier_sign": "Certifier signature or stamp is missing.", "fcw_types_none": "Tick the certifier type.", "fcw_types_many": "Tick only one certifier type.", "fcw_checklist": "The certifier must tick all 5 checklist boxes.", "fcw_damage_minor": "Small damage away from the details.", "fcw_damage_severe": "Damage covers the details: use a new form.", "fcw_photo_background": "A darker plain background is better.", "fcw_signature_place_minor": "Sign in the middle of the box.", "fcw_signature_place_severe": "A signature runs out of its box."});
+Object.assign(UI.hi, {"fcValid": "फ़ॉर्म सही लगता है", "fcRejected": "फ़ॉर्म में सुधार चाहिए", "fcUnsure": "सब कुछ जाँचा नहीं जा सका", "fcReupload": "फ़ोटो साफ़ नहीं है", "fcScore": "स्कोर {n} / 100", "fcTipFix": "✗ वाले बिंदु ठीक करें, फिर फ़ॉर्म दोबारा अपलोड करें।", "fcTipUnsure": "! वाले बिंदु जमा करने से पहले खुद जाँच लें।", "fcTipReupload": "अच्छी रोशनी में पूरे फ़ॉर्म की साफ़, सीधी फ़ोटो लें।", "fcRecommended": "सुझाव", "fc_c01": "नाम 10वीं प्रमाणपत्र से मेल खाता है", "fc_c02": "जारी करने की तारीख (3 महीने के भीतर)", "fc_c03": "बड़े अक्षर, नीला या काला पेन", "fc_c04": "कोई काट-छाँट या दोबारा लिखावट नहीं", "fc_c05": "सभी ज़रूरी विवरण भरे हैं", "fc_c06": "आपके हस्ताक्षर या अंगूठे का निशान", "fc_c07": "फ़ोटो सही ढंग से चिपकी है", "fc_c08": "फ़ोटो पर क्रॉस हस्ताक्षर और मुहर", "fc_c09": "प्रमाणकर्ता के हस्ताक्षर और मुहर", "fc_c10": "प्रमाणकर्ता का एक प्रकार टिक", "fc_c11": "चेकलिस्ट के सभी बॉक्स टिक", "fc_c12": "कागज़ अच्छी हालत में", "fc_c13": "फ़ोटो की पृष्ठभूमि गहरी और सादी", "fc_c14": "हस्ताक्षर अपने बॉक्स के अंदर", "fcw_date_blank": "तारीख खाली है।", "fcw_date_part_blank": "तारीख का कुछ हिस्सा खाली है।", "fcw_date_unclear": "तारीख पढ़ी नहीं जा सकी।", "fcw_date_invalid": "यह तारीख मौजूद नहीं है।", "fcw_date_future": "तारीख भविष्य की है।", "fcw_date_expired": "3 महीने से पुराना है: नया बनवाएँ।", "fcw_ink_colour": "केवल नीला या काला पेन इस्तेमाल करें।", "fcw_block_letters": "हर बॉक्स में एक बड़ा अक्षर लिखें।", "fcw_overwriting": "कुछ अक्षरों पर दोबारा लिखा गया है।", "fcw_empty": "कुछ ज़रूरी बॉक्स खाली हैं।", "fcw_category_none": "निवासी, NRI या OCI पर टिक करें।", "fcw_category_many": "निवासी, NRI या OCI में से केवल एक पर टिक करें।", "fcw_update_not_ticked": "केवल \"Update Request\" पर टिक करें।", "fcw_applicant_signature": "बॉक्स में हस्ताक्षर करें या अंगूठा लगाएँ।", "fcw_photo_missing": "हाल की रंगीन फ़ोटो चिपकाएँ।", "fcw_photo_pasted": "फ़ोटो सीधी और अपने बॉक्स के अंदर चिपकाएँ।", "fcw_cross_sign": "प्रमाणकर्ता फ़ोटो के किनारे पर हस्ताक्षर और मुहर लगाएँ।", "fcw_certifier_sign": "प्रमाणकर्ता के हस्ताक्षर या मुहर नहीं है।", "fcw_types_none": "प्रमाणकर्ता का प्रकार टिक करें।", "fcw_types_many": "प्रमाणकर्ता का केवल एक प्रकार टिक करें।", "fcw_checklist": "प्रमाणकर्ता चेकलिस्ट के सभी 5 बॉक्स टिक करें।", "fcw_damage_minor": "विवरणों से दूर थोड़ा नुकसान।", "fcw_damage_severe": "विवरणों पर नुकसान है: नया फ़ॉर्म भरें।", "fcw_photo_background": "गहरी सादी पृष्ठभूमि बेहतर है।", "fcw_signature_place_minor": "बॉक्स के बीच में हस्ताक्षर करें।", "fcw_signature_place_severe": "एक हस्ताक्षर बॉक्स से बाहर है।"});
+Object.assign(UI.te, {"fcValid": "ఫారం సరిగ్గా ఉంది", "fcRejected": "ఫారంలో మార్పులు అవసరం", "fcUnsure": "అన్నీ తనిఖీ చేయలేకపోయాం", "fcReupload": "ఫోటో స్పష్టంగా లేదు", "fcScore": "స్కోర్ {n} / 100", "fcTipFix": "✗ గుర్తు ఉన్నవి సరిచేసి, ఫారం మళ్లీ అప్‌లోడ్ చేయండి.", "fcTipUnsure": "! గుర్తు ఉన్నవి సమర్పించే ముందు మీరే చూసుకోండి.", "fcTipReupload": "మంచి వెలుతురులో పూర్తి ఫారం స్పష్టమైన, నేరుగా ఉన్న ఫోటో తీయండి.", "fcRecommended": "సూచన", "fc_c01": "పేరు 10వ సర్టిఫికెట్‌తో సరిపోలింది", "fc_c02": "జారీ తేదీ (3 నెలల లోపు)", "fc_c03": "పెద్ద అక్షరాలు, నీలం లేదా నలుపు పెన్", "fc_c04": "దిద్దుబాట్లు లేవు", "fc_c05": "అవసరమైన వివరాలన్నీ నింపారు", "fc_c06": "మీ సంతకం లేదా వేలిముద్ర", "fc_c07": "ఫోటో సరిగ్గా అతికించారు", "fc_c08": "ఫోటోపై క్రాస్ సంతకం, ముద్ర", "fc_c09": "ధృవీకరించే అధికారి సంతకం, ముద్ర", "fc_c10": "ఒక అధికారి రకం టిక్ చేశారు", "fc_c11": "చెక్‌లిస్ట్ బాక్సులన్నీ టిక్", "fc_c12": "కాగితం మంచి స్థితిలో", "fc_c13": "ఫోటో వెనుక భాగం ముదురు, సాదా", "fc_c14": "సంతకాలు వాటి బాక్సుల లోపల", "fcw_date_blank": "తేదీ ఖాళీగా ఉంది.", "fcw_date_part_blank": "తేదీలో కొంత భాగం ఖాళీగా ఉంది.", "fcw_date_unclear": "తేదీ చదవలేకపోయాం.", "fcw_date_invalid": "ఈ తేదీ ఉండదు.", "fcw_date_future": "తేదీ భవిష్యత్తులో ఉంది.", "fcw_date_expired": "3 నెలలు దాటింది: కొత్తది తీసుకోండి.", "fcw_ink_colour": "నీలం లేదా నలుపు పెన్ మాత్రమే వాడండి.", "fcw_block_letters": "ప్రతి బాక్సులో ఒక పెద్ద అక్షరం రాయండి.", "fcw_overwriting": "కొన్ని అక్షరాలపై దిద్దారు.", "fcw_empty": "కొన్ని అవసరమైన బాక్సులు ఖాళీగా ఉన్నాయి.", "fcw_category_none": "నివాసి, NRI లేదా OCI టిక్ చేయండి.", "fcw_category_many": "నివాసి, NRI, OCI లో ఒక్కటే టిక్ చేయండి.", "fcw_update_not_ticked": "\"Update Request\" మాత్రమే టిక్ చేయండి.", "fcw_applicant_signature": "బాక్సులో సంతకం చేయండి లేదా వేలిముద్ర వేయండి.", "fcw_photo_missing": "ఇటీవలి రంగు ఫోటో అతికించండి.", "fcw_photo_pasted": "ఫోటోను నేరుగా, దాని బాక్సు లోపల అతికించండి.", "fcw_cross_sign": "అధికారి ఫోటో అంచుపై సంతకం, ముద్ర వేయాలి.", "fcw_certifier_sign": "అధికారి సంతకం లేదా ముద్ర లేదు.", "fcw_types_none": "అధికారి రకం టిక్ చేయండి.", "fcw_types_many": "ఒక్క అధికారి రకమే టిక్ చేయండి.", "fcw_checklist": "అధికారి చెక్‌లిస్ట్‌లోని 5 బాక్సులూ టిక్ చేయాలి.", "fcw_damage_minor": "వివరాలకు దూరంగా చిన్న నష్టం.", "fcw_damage_severe": "వివరాలపై నష్టం ఉంది: కొత్త ఫారం వాడండి.", "fcw_photo_background": "ముదురు సాదా వెనుక భాగం మంచిది.", "fcw_signature_place_minor": "బాక్సు మధ్యలో సంతకం చేయండి.", "fcw_signature_place_severe": "ఒక సంతకం బాక్సు బయటకు వెళ్లింది."});
+Object.assign(UI.en, {"fcOutOf": "out of 100", "fcOfficial": "Official rules", "fcRecommendedPts": "Recommended", "fcN_no": "{n} to fix", "fcN_maybe": "{n} to check", "fcN_ok": "{n} passed", "fcSec_no": "Needs fixing", "fcSec_maybe": "Check these", "fcSec_ok": "Passed"});
+Object.assign(UI.hi, {"fcOutOf": "100 में से", "fcOfficial": "आधिकारिक नियम", "fcRecommendedPts": "सुझाव", "fcN_no": "{n} ठीक करें", "fcN_maybe": "{n} जाँचें", "fcN_ok": "{n} सही", "fcSec_no": "सुधार ज़रूरी", "fcSec_maybe": "इन्हें जाँचें", "fcSec_ok": "सही पाए गए"});
+Object.assign(UI.te, {"fcOutOf": "100 లో", "fcOfficial": "అధికారిక నియమాలు", "fcRecommendedPts": "సూచనలు", "fcN_no": "{n} సరిచేయాలి", "fcN_maybe": "{n} చూసుకోండి", "fcN_ok": "{n} సరైనవి", "fcSec_no": "సరిచేయాల్సినవి", "fcSec_maybe": "వీటిని చూసుకోండి", "fcSec_ok": "సరైనవి"});
+Object.assign(UI.en, {"fcw_aadhaar_length": "Aadhaar number must have 12 digits.", "fcw_aadhaar_invalid": "This Aadhaar number is not valid: check each digit.", "fcw_aadhaar_unclear": "Couldn't read the Aadhaar number clearly.", "fcw_pin_length": "PIN code must have 6 digits.", "fcw_pin_invalid": "This PIN code does not exist.", "fcw_pin_unclear": "Couldn't read the PIN code clearly.", "fcw_pin_state": "PIN code does not belong to the state written."});
+Object.assign(UI.hi, {"fcw_aadhaar_length": "आधार नंबर में 12 अंक होने चाहिए।", "fcw_aadhaar_invalid": "यह आधार नंबर सही नहीं है: हर अंक जाँचें।", "fcw_aadhaar_unclear": "आधार नंबर साफ़ पढ़ा नहीं जा सका।", "fcw_pin_length": "पिन कोड में 6 अंक होने चाहिए।", "fcw_pin_invalid": "यह पिन कोड मौजूद नहीं है।", "fcw_pin_unclear": "पिन कोड साफ़ पढ़ा नहीं जा सका।", "fcw_pin_state": "पिन कोड लिखे गए राज्य का नहीं है।"});
+Object.assign(UI.te, {"fcw_aadhaar_length": "ఆధార్ నంబర్‌లో 12 అంకెలు ఉండాలి.", "fcw_aadhaar_invalid": "ఈ ఆధార్ నంబర్ సరైనది కాదు: ప్రతి అంకె చూసుకోండి.", "fcw_aadhaar_unclear": "ఆధార్ నంబర్ స్పష్టంగా చదవలేకపోయాం.", "fcw_pin_length": "పిన్ కోడ్‌లో 6 అంకెలు ఉండాలి.", "fcw_pin_invalid": "ఈ పిన్ కోడ్ లేదు.", "fcw_pin_unclear": "పిన్ కోడ్ స్పష్టంగా చదవలేకపోయాం.", "fcw_pin_state": "పిన్ కోడ్ రాసిన రాష్ట్రానికి చెందదు."});
+Object.assign(UI.te, { next:'తదుపరి', checkingCert:'సర్టిఫికెట్ తనిఖీ చేస్తోంది…', stepOf:'దశ {n} / 2', nameFound:'పేరు', ds_cert:'అప్‌లోడ్ & తనిఖీ', ds_form:'అప్‌లోడ్ & పేరు సరిపోల్చడం', resCertUnsure:'పేరు చదవలేకపోయాం', sr_is_form:'ఇది దరఖాస్తు ఫారం.', tip_is_form:'ముందు మీ 10వ తరగతి సర్టిఫికెట్ అప్‌లోడ్ చేయండి. ఫారం తర్వాత.', sr_is_certificate:'ఇది 10వ తరగతి సర్టిఫికెట్.', tip_is_certificate:'ఇక్కడ నింపిన దరఖాస్తు ఫారం అప్‌లోడ్ చేయండి.', tip_not_certificate:'ఇక్కడ మీ 10వ తరగతి సర్టిఫికెట్ అప్‌లోడ్ చేయండి.', tip_not_form:'ఇక్కడ నింపిన దరఖాస్తు ఫారం అప్‌లోడ్ చేయండి.', sr_certificate_unreadable:'సర్టిఫికెట్ స్పష్టమైన, నేరుగా తీసిన ఫోటో అప్‌లోడ్ చేయండి.' });
+Object.assign(UI.te, { howFix:'ఎలా సరిచేయాలి:', viewDoc:'చూడటానికి నొక్కండి', viewTitle:'పత్రం చూడండి', del:'తొలగించు', closeV:'మూసివేయి', noPreview:'ఈ రకమైన ఫైల్‌కు ప్రివ్యూ అందుబాటులో లేదు. దయచేసి PDF, JPG లేదా PNG ఫైల్ అప్‌లోడ్ చేయండి.', zoomHint:'జూమ్ చేయడానికి చిత్రంపై నొక్కండి' });
 const t = (key, vars = {}) => (UI[LANG][key] ?? UI.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
 const tr = text => (DATA[LANG] && DATA[LANG][text]) || text;
 
@@ -2275,6 +2531,27 @@ function updateAddress() {
   </div></main>`;
 }
 
+/* Small line icons for the upload page (drawn in the current text colour). */
+const svgIcon = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON_TRASH = svgIcon('<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>');
+const ICON_EYE = svgIcon('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>');
+const ICON_X = svgIcon('<path d="M18 6L6 18M6 6l12 12"/>');
+
+const RES_ICON = {
+  check: svgIcon('<path d="M20 6L9 17l-5-5"/>'),
+  x: svgIcon('<path d="M18 6L6 18M6 6l12 12"/>'),
+  alert: svgIcon('<path d="M12 8v5"/><path d="M12 16.5v.5"/><circle cx="12" cy="12" r="10"/>'),
+  doc: svgIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13l4 4M14 13l-4 4"/>'),
+  info: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>'),
+};
+// Result popup: Escape closes it; leaving the page closes it and gives back page scrolling.
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('resmodal'), v = document.getElementById('viewer');
+  if (e.key === 'Escape' && m && !m.hidden && (!v || v.hidden)) m.querySelector('.rm-x').click();
+});
+window.addEventListener('hashchange', () => { if (upload.result) upload.result.open = false; document.body.classList.remove('noscroll'); });
+const fileKind = f => /\.(jpe?g|png)$/i.test(f.name) ? 'image' : /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? 'pdf' : 'other';
+
 /* The two documents the address update asks for. */
 const UPLOAD_SLOTS = [
   { id: 'cert', title: 'docCert', hint: 'docCertHint', icon: '🎓' },
@@ -2282,14 +2559,16 @@ const UPLOAD_SLOTS = [
 ];
 
 /* Upload state lives outside the view so a language switch keeps the chosen files and result. */
-const upload = { files: {}, urls: {}, errors: {}, result: null, busy: false };
+// stage: which document is being added ('cert' first, then 'form'); cert: the checked
+// certificate file and the name read from it
+const upload = { files: {}, urls: {}, errors: {}, result: null, busy: false, stage: 'cert', cert: null };
 function clearSlot(id) {
   if (upload.urls[id]) URL.revokeObjectURL(upload.urls[id]);
   delete upload.files[id]; delete upload.urls[id]; delete upload.errors[id];
 }
 function clearUpload() {
   UPLOAD_SLOTS.forEach(x => clearSlot(x.id));
-  upload.result = null; upload.busy = false;
+  upload.result = null; upload.busy = false; upload.stage = 'cert'; upload.cert = null;
 }
 
 function uploadView() {
@@ -2305,9 +2584,13 @@ function uploadView() {
       </div>
       <input type="file" id="file-${x.id}" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden>
       <div class="filebox" id="box-${x.id}" hidden>
-        <div class="preview" id="prev-${x.id}"></div>
-        <div class="txt"><div class="name" id="name-${x.id}"></div><div class="size" id="size-${x.id}"></div><span class="slot-ok" id="ok-${x.id}" hidden>✓ ${t('added')}</span></div>
-        <button type="button" class="btn ghost" id="rm-${x.id}">${t('remove')}</button>
+        <button type="button" class="fb-open" id="open-${x.id}">
+          <span class="preview" id="prev-${x.id}"></span>
+          <span class="txt"><span class="name" id="name-${x.id}"></span>
+            <span class="meta"><span class="size" id="size-${x.id}"></span><span class="slot-ok" id="ok-${x.id}" hidden>✓ ${t('added')}</span></span>
+            <span class="view-link">${ICON_EYE} ${t('viewDoc')}</span></span>
+        </button>
+        <button type="button" class="icon-btn del" id="rm-${x.id}" aria-label="${esc(t('del'))}: ${esc(t(x.title))}" title="${esc(t('del'))}">${ICON_TRASH}</button>
       </div>
       <div class="field-err" id="err-${x.id}" role="alert"></div>
     </section>`;
@@ -2315,66 +2598,142 @@ function uploadView() {
     ${crumbs([[t('home'), '#/'], [t('services'), '#/services'], [tr('Aadhaar'), '#/aadhaar'], [t('updateAddress'), '#/aadhaar/update-address'], [t('uploadDoc')]])}
     ${banner(t('uploadTitle'), t('uploadSub'))}
     <div class="card steps-card" id="stepper"></div>
-    <p class="req-note"><span class="req">*</span> ${t('reqNote')}</p>
+    <div class="docsteps" id="docsteps"></div>
     <div class="slots">${UPLOAD_SLOTS.map(slotHtml).join('')}</div>
     <div class="card submit-bar" id="actions">
-      <a class="btn ghost" href="#/aadhaar/update-address">← ${t('back')}</a>
+      <a class="btn ghost" href="#/aadhaar/update-address" id="back">← ${t('back')}</a>
       <span class="progress" id="progress"></span>
-      <button type="button" class="btn primary" id="verify" disabled>${t('submit')}</button>
+      <button type="button" class="btn primary" id="verify" disabled>${t('next')}</button>
     </div>
+    <p class="req-note" id="note" hidden>${t('readingNote')}</p>
     <div id="result" aria-live="polite"></div>
-  </div></main>`;
+  </div></main>
+  <div class="resmodal" id="resmodal" role="dialog" aria-modal="true" aria-labelledby="rm-title" hidden></div>
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-t" hidden>
+    <div class="viewer-box">
+      <div class="viewer-h">
+        <div class="viewer-ti"><b id="viewer-t"></b><small id="viewer-f"></small></div>
+        <button type="button" class="icon-btn" id="viewer-x" aria-label="${esc(t('closeV'))}" title="${esc(t('closeV'))}">${ICON_X}</button>
+      </div>
+      <div class="viewer-body" id="viewer-body"></div>
+      <div class="viewer-foot" id="viewer-foot"></div>
+    </div>
+  </div>`;
 
   const $ = id => document.getElementById(id);
   const sizeText = b => b < 1024 * 1024 ? (b / 1024).toFixed(1) + ' KB' : (b / 1024 / 1024).toFixed(2) + ' MB';
   const titleOf = id => t(UPLOAD_SLOTS.find(x => x.id === id).title);
 
   function paint() {
-    const r = upload.result, all = UPLOAD_SLOTS.every(x => upload.files[x.id]);
-    $('stepper').innerHTML = stepper(r ? (r.ok ? 5 : 3) : upload.busy ? 3 : 2);
+    const r = upload.result, stage = upload.stage, certDone = !!upload.cert;
+    $('stepper').innerHTML = stepper(r && r.ok ? 5 : upload.busy || r ? 3 : 2);
+    // the two documents, one after the other: the certificate's name is shown once it is read
+    const ds = (n, key, state, sub) => `<div class="ds-item ${state}"${state === 'now' ? ' aria-current="step"' : ''}>
+        <span class="ds-n">${state === 'done' ? '✓' : n}</span>
+        <span class="ds-t"><b>${t(key)}</b><small>${sub}</small></span></div>`;
+    $('docsteps').innerHTML = ds(1, 'docCert', stage === 'cert' ? 'now' : 'done',
+        certDone && stage === 'form' ? `${t('nameFound')}: <span class="ds-name">${esc(upload.cert.name)}</span>` : t('ds_cert'))
+      + '<span class="ds-line" aria-hidden="true"></span>'
+      + ds(2, 'docForm', stage === 'form' ? 'now' : '', t('ds_form'));
     UPLOAD_SLOTS.forEach(({ id }) => {
-      const f = upload.files[id], e = upload.errors[id], bad = !!e || !!(r && r.fails.some(x => x.id === id));
+      const f = upload.files[id], e = upload.errors[id], bad = !!e || !!(r && r.fails.includes(id));
+      $('slot-' + id).hidden = id !== stage;          // one document at a time, in the same place
       $('drop-' + id).hidden = !!f;
       $('box-' + id).hidden = !f;
       $('ok-' + id).hidden = !f || bad;
-      $('rm-' + id).hidden = !!r || upload.busy;
+      $('rm-' + id).hidden = upload.busy;
       $('err-' + id).textContent = e ? t(e.key, e.vars) : '';
       $('slot-' + id).classList.toggle('has-file', !!f && !bad);
       $('slot-' + id).classList.toggle('bad', !!f && bad);
       if (f) {
-        $('prev-' + id).innerHTML = !/\.(jpe?g|png)$/i.test(f.name) ? '📄' : `<img alt="${esc(t('previewAlt'))}" src="${upload.urls[id]}">`;
+        const kind = fileKind(f);
+        $('prev-' + id).innerHTML = kind === 'image' ? `<img alt="${esc(t('previewAlt'))}" src="${upload.urls[id]}">` :
+          `<span class="ftype">${esc(kind === 'pdf' ? 'PDF' : (f.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase())}</span>`;
         $('name-' + id).textContent = f.name;
+        $('open-' + id).setAttribute('aria-label', `${t('viewTitle')}: ${titleOf(id)}, ${f.name}`);
         $('size-' + id).textContent = sizeText(f.size);
       }
     });
-    $('actions').hidden = !!r;            // once checked, the result card holds the next action
-    const n = UPLOAD_SLOTS.filter(x => upload.files[x.id]).length;
-    $('progress').innerHTML = `<span class="pbar"><i style="width:${n / UPLOAD_SLOTS.length * 100}%"></i></span>${t('addedCount', { n, total: UPLOAD_SLOTS.length })}`;
-    $('progress').classList.toggle('all', n === UPLOAD_SLOTS.length);
-    $('verify').disabled = !all || upload.busy;
-    $('verify').innerHTML = upload.busy ? `<span class="spin"></span> ${t('verifying')}` : t('submit');
-    if (!r) { $('result').innerHTML = ''; return; }
-    if (r.ok) {
-      $('result').innerHTML = `<div class="result pass">
-        <div class="big" aria-hidden="true">✅</div>
-        <div class="txt"><div class="row"><h2>${t('verified')}</h2>${sayBtn(t('verified'))}</div>
-          <p>${t('verifiedMsg')}</p><p>${t('nextSteps')}</p>
-          <div class="actions"><a class="btn primary" href="${UIDAI_URL}" target="_blank" rel="noopener">${t('toUidai')} ↗</a></div></div>
-      </div>`;
-    } else {
-      $('result').innerHTML = `<div class="result fail">
-        <div class="big" aria-hidden="true">❌</div>
-        <div class="txt"><div class="row"><h2>${t('failed')}</h2>${sayBtn(t('failed'))}</div>
-          <ul class="fail-list">${r.fails.map(f => `<li><b>${esc(titleOf(f.id))}:</b> ${esc(tr(f.reason))}</li>`).join('')}</ul>
-          <p>${t('fixIt')}</p>
-          <div class="actions"><button type="button" class="btn primary" id="reupload">${t('reupload')}</button></div></div>
-      </div>`;
-      $('reupload').onclick = () => {
-        r.fails.forEach(f => clearSlot(f.id));   // keep the document that passed
-        upload.result = null; paint();
-        $('drop-' + r.fails[0].id).focus();
-      };
+    const step = stage === 'cert' ? 1 : 2;
+    $('progress').innerHTML = `<span class="pbar"><i style="width:${(step - (upload.files[stage] ? 0 : 1)) * 50}%"></i></span>${t('stepOf', { n: step })}`;
+    $('progress').classList.toggle('all', stage === 'form' && !!upload.files.form);
+    $('back').setAttribute('href', stage === 'cert' ? '#/aadhaar/update-address' : '#');
+    $('verify').disabled = !upload.files[stage] || upload.busy;
+    $('verify').innerHTML = upload.busy ? `<span class="spin"></span> ${t(stage === 'cert' ? 'checkingCert' : 'verifying')}` :
+      stage === 'cert' ? `${t('next')} →` : t('submit');
+    $('note').hidden = !upload.busy;
+    if (!r) { $('result').innerHTML = ''; $('resmodal').hidden = true; $('resmodal').innerHTML = ''; document.body.classList.remove('noscroll'); return; }
+    const nm = r.name || {}, F = r.full;
+    const WRONG = ['not_certificate', 'not_form', 'swapped', 'is_form', 'is_certificate'], wrong = WRONG.includes(nm.reason);
+    let unsure = !r.ok && nm.match === null, tone = r.ok ? 'pass' : unsure ? 'warn' : 'fail';
+    let head = r.ok ? t('resMatch') : wrong ? t('resWrong') : r.stage === 'cert' ? t('resCertUnsure') : unsure ? t('resUnsure') : t('resNoMatch');
+    let why = t('sr_' + (nm.reason === 'match' && nm.unsure ? 'matchUnsure' : nm.reason || 'error'));
+    let tip = r.ok ? t('resNext') : wrong ? t('tip_' + nm.reason) : nm.match === false ? t('tip_name') : '';
+    let icon = r.ok ? RES_ICON.check : unsure ? RES_ICON.alert : wrong ? RES_ICON.doc : RES_ICON.x;
+    let checks = '';
+    if (F) {   // the full check of the form: score and every rule
+      tone = F.status === 'valid' ? 'pass' : F.status === 'rejected' ? 'fail' : 'warn';
+      head = t({ valid: 'fcValid', rejected: 'fcRejected', unsure: 'fcUnsure', reupload: 'fcReupload' }[F.status]);
+      why = F.status === 'reupload' ? t('fcTipReupload') : t('fcScore', { n: F.score });
+      tip = F.status === 'valid' ? t('resNext') : F.status === 'rejected' ? t('fcTipFix') : F.status === 'unsure' ? t('fcTipUnsure') : '';
+      icon = F.status === 'valid' ? RES_ICON.check : F.status === 'rejected' ? RES_ICON.x : RES_ICON.alert;
+      unsure = F.status !== 'valid' && F.status !== 'rejected';
+      const order = { fail: 0, severe: 0, unsure: 1, minor: 2, pass: 3 };
+      const remark = c => c.result === 'pass' ? '' : c.id.startsWith('c01') ? t('sr_' + (c.why || 'unclear')) :
+        c.why.startsWith('empty:') ? t('fcw_empty') : c.why.startsWith('checklist') ? t('fcw_checklist') :
+        c.why === 'damage' || c.why === 'signature_place' ? t('fcw_' + c.why + '_' + (c.result === 'severe' ? 'severe' : 'minor')) : t('fcw_' + c.why);
+      const mark = { pass: ['ok', '✓'], fail: ['no', '✗'], severe: ['no', '✗'], unsure: ['maybe', '!'], minor: ['maybe', '!'] };
+      const item = c => `<li class="${mark[c.result][0]}">
+          <span class="fc-m" aria-hidden="true">${mark[c.result][1]}</span>
+          <span class="fc-t">${t('fc_' + c.id.slice(0, 3))}${c.compulsory ? '' : ` <small>${t('fcRecommended')}</small>`}${remark(c) ? `<em>${remark(c)}</em>` : ''}</span>
+          <span class="fc-p">${c.got}/${c.points}</span></li>`;
+      const groups = ['no', 'maybe', 'ok'].map(g => [g, [...F.checks].sort((a, b) => order[a.result] - order[b.result]).filter(c => mark[c.result][0] === g)]);
+      const part = (ok, label) => { const cs = F.checks.filter(c => c.compulsory === ok), got = cs.reduce((a, c) => a + c.got, 0), max = cs.reduce((a, c) => a + c.points, 0);
+        return `<div class="fc-part"><span>${label}</span><b>${got}/${max}</b><i><s data-w="${max ? got / max * 100 : 0}"></s></i></div>`; };
+      const C = 2 * Math.PI * 52;
+      checks = F.checks.length ? `<div class="fc-hero${F.score > 75 ? ' good' : ''}" role="group" aria-label="${esc(t('fcScore', { n: F.score }))}">
+          <div class="fc-ring" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="trk" cx="66" cy="66" r="52"/>
+            <circle class="val" cx="66" cy="66" r="52" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C * (1 - F.score / 100)).toFixed(1)}"/></svg>
+            <div class="fc-num"><b data-n="${F.score}">${F.score}</b><span>${t('fcOutOf')}</span></div></div>
+          <div class="fc-sum">
+            <div class="fc-parts">${part(true, t('fcOfficial'))}${part(false, t('fcRecommendedPts'))}</div>
+            <div class="fc-chips">${groups.filter(([, cs]) => cs.length).map(([g, cs]) => `<span class="fc-chip ${g}">${mark[cs[0].result][1]} ${t('fcN_' + g, { n: cs.length })}</span>`).join('')}</div></div>
+        </div>
+        ${groups.filter(([, cs]) => cs.length).map(([g, cs]) => `<p class="fc-sec ${g}">${t('fcSec_' + g)}</p><ul class="fc-list">${cs.map(item).join('')}</ul>`).join('')}` : '';
     }
+    const nameRow = (label, v, cls) => `<div class="rm-row"><span>${label}</span><b class="${v ? cls : 'none'}">${v ? esc(v) : t('notRead')}</b></div>`;
+    const showNames = !F || (F.checks[0] && F.checks[0].result !== 'pass');
+    const names = showNames && !wrong && (nm.certName || nm.formName) ? `<div class="rm-names">
+        ${nameRow(t('nameOnCert'), nm.certName, '')}
+        ${nameRow(t('nameOnForm'), nm.formName && nm.formName.replace(/_/g, ' '), r.ok ? '' : 'diff')}</div>` : '';
+    // the only next step offered here is the UIDAI portal after a match; to fix a document the
+    // user deletes it with the bin icon, adds the new one and submits again
+    const action = r.ok ? `<a class="btn primary" href="${UIDAI_URL}" target="_blank" rel="noopener">${t('toUidai')} ↗</a>` : '';
+    // small summary that stays on the page after the popup is closed
+    $('result').innerHTML = `<div class="res-strip ${tone}">
+        ${F && F.checks.length ? `<span class="rs-score${F.score > 75 ? ' good' : ''}" aria-hidden="true">${F.score}<small>/100</small></span>` : `<span class="rs-ic" aria-hidden="true">${icon}</span>`}
+        <div class="rs-t"><b>${head}</b><span>${why}</span></div>
+        <div class="rs-btns"><button type="button" class="btn ghost" data-act="open">${t('viewResult')}</button>${action}</div>
+      </div>`;
+    $('resmodal').innerHTML = `<div class="rm-box ${tone}${F && F.checks.length ? ' wide' : ''}" role="document">
+        <div class="rm-head">
+          <span class="rm-ic" aria-hidden="true">${icon}</span>
+          <div class="rm-ti"><h2 id="rm-title">${head}</h2><p>${why}</p></div>
+          <button type="button" class="icon-btn rm-x" data-act="close" aria-label="${esc(t('closeV'))}" title="${esc(t('closeV'))}">${ICON_X}</button>
+        </div>
+        ${names || tip || checks ? `<div class="rm-body">${checks}${names}${tip ? `<p class="rm-tip">${RES_ICON.info}<span>${tip}</span></p>` : ''}</div>` : ''}
+        <div class="rm-actions"><button type="button" class="btn ${r.ok ? 'ghost' : 'primary'}" data-act="close">${t('closeV')}</button>${action}</div>
+      </div>`;
+    const wasOpen = !$('resmodal').hidden;
+    $('resmodal').hidden = !r.open;
+    document.body.classList.toggle('noscroll', !!r.open);
+    if (r.open && !wasOpen) $('resmodal').querySelector('.rm-actions .btn.primary').focus();
+    if (r.open) animateScore($('resmodal'), wasOpen);   // already open (e.g. language changed): show the final state at once
+    document.querySelectorAll('#result [data-act], #resmodal [data-act]').forEach(btn => {
+      const act = btn.dataset.act;
+      if (act === 'open') btn.onclick = () => { r.open = true; paint(); };
+      if (act === 'close') btn.onclick = () => { r.open = false; paint(); $('result').querySelector('[data-act="open"]').focus(); };
+    });
   }
 
   // Any file is shown first; its type and size are checked when the user submits.
@@ -2391,6 +2750,7 @@ function uploadView() {
       if (!f) return;
       clearSlot(id);
       upload.result = null;
+      if (id === 'cert') upload.cert = null;
       upload.files[id] = f; upload.urls[id] = URL.createObjectURL(f);
       input.value = '';
       paint();
@@ -2401,22 +2761,114 @@ function uploadView() {
     ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', e => setFile(e.dataTransfer.files[0]));
-    $('rm-' + id).onclick = () => { clearSlot(id); paint(); };
+    $('rm-' + id).onclick = () => {
+      clearSlot(id); upload.result = null;
+      if (id === 'cert') upload.cert = null;         // a new certificate must be checked again
+      paint(); drop.focus();
+    };
+    $('open-' + id).onclick = () => openViewer(id);
   });
 
-  $('verify').onclick = async () => {
-    UPLOAD_SLOTS.forEach(({ id }) => { const e = checkFile(upload.files[id]); if (e) upload.errors[id] = e; else delete upload.errors[id]; });
-    if (Object.keys(upload.errors).length) return paint();
-    const files = { ...upload.files };
-    upload.busy = true; paint();
-    const results = await Promise.all(UPLOAD_SLOTS.map(({ id }) => verifyDocument(files[id]).then(res => ({ id, ...res }))));
-    if (UPLOAD_SLOTS.some(({ id }) => upload.files[id] !== files[id])) return; // files changed or page left meanwhile
-    const fails = results.filter(x => !x.ok);
-    upload.busy = false; upload.result = { ok: !fails.length, fails };
+  /* Full-size viewer for an uploaded file. The file never leaves the browser: it is shown from its object URL. */
+  let viewerFrom = null;
+  const viewerKey = e => {
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'Tab') {                       // keep focus inside the dialog
+      const els = [...$('viewer').querySelectorAll('button,iframe,[tabindex]')].filter(x => !x.hidden);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  function openViewer(id) {
+    const f = upload.files[id]; if (!f) return;
+    const kind = fileKind(f), url = upload.urls[id];
+    $('viewer-t').textContent = titleOf(id);
+    $('viewer-f').textContent = `${f.name} · ${sizeText(f.size)}`;
+    const body = $('viewer-body');
+    body.className = 'viewer-body ' + kind;
+    body.innerHTML = kind === 'image' ? `<img id="viewer-img" alt="${esc(titleOf(id))}" src="${url}" tabindex="0">` :
+      kind === 'pdf' ? `<iframe title="${esc(titleOf(id))}" src="${url}#view=FitH"></iframe>` :
+      `<div class="viewer-none"><span class="ftype big">${esc((f.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase())}</span><p>${t('noPreview')}</p></div>`;
+    $('viewer-foot').textContent = kind === 'image' ? t('zoomHint') : '';
+    $('viewer-foot').hidden = kind !== 'image';
+    const img = $('viewer-img');
+    if (img) {
+      const zoom = () => body.classList.toggle('zoomed');
+      img.onclick = zoom;
+      img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } };
+    }
+    viewerFrom = document.activeElement;
+    $('viewer').hidden = false;
+    document.body.classList.add('noscroll');
+    document.addEventListener('keydown', viewerKey);
+    window.addEventListener('hashchange', closeViewer, { once: true });
+    $('viewer-x').focus();
+  }
+  function closeViewer() {
+    const v = document.getElementById('viewer');
+    document.body.classList.remove('noscroll');
+    document.removeEventListener('keydown', viewerKey);
+    if (!v || v.hidden) return;
+    v.hidden = true;
+    $('viewer-body').innerHTML = '';
+    if (viewerFrom && document.contains(viewerFrom)) viewerFrom.focus();
+  }
+  $('viewer-x').onclick = closeViewer;
+  $('resmodal').onclick = e => { if (e.target.id === 'resmodal') e.target.querySelector('.rm-x').click(); };
+  $('viewer').onclick = e => { if (e.target.id === 'viewer') closeViewer(); };
+
+  // Back: from the form step to the certificate step (from the certificate step it is a normal link)
+  $('back').onclick = e => {
+    if (upload.stage !== 'form') return;
+    e.preventDefault();
+    if (upload.busy) return;
+    upload.stage = 'cert'; upload.result = null; paint();
+  };
+
+  const showResult = res => {
+    upload.busy = false;
+    upload.result = res;
     if (document.getElementById('result')) {
       paint();
       document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  };
+
+  // Next (certificate step) and Submit (form step)
+  $('verify').onclick = async () => {
+    const stage = upload.stage, file = upload.files[stage];
+    if (!file) return;
+    const err = checkFile(file);
+    if (err) { upload.errors[stage] = err; return paint(); }
+    delete upload.errors[stage];
+    if (stage === 'cert') {
+      // already checked and unchanged: go straight on
+      if (upload.cert && upload.cert.file === file) { upload.stage = 'form'; upload.result = null; paint(); return $('drop-form').hidden ? null : $('drop-form').focus(); }
+      upload.busy = true; upload.result = null; paint();
+      const c = await checkCertFile(file);
+      if (upload.files.cert !== file || upload.stage !== 'cert') return;   // changed or page left meanwhile
+      if (c.ok) {
+        upload.busy = false; upload.cert = { file, name: c.name }; upload.stage = 'form'; upload.result = null;
+        if (!document.getElementById('docsteps')) return;
+        paint();
+        if (!$('drop-form').hidden) $('drop-form').focus();
+        $('docsteps').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      const notFile = c.reason === 'load_failed' || c.reason === 'error';
+      return showResult({ ok: false, open: true, stage: 'cert', fails: notFile ? [] : ['cert'],
+        name: { match: c.reason === 'certificate_unreadable' || notFile || c.reason === 'pdf' ? null : false, reason: c.reason } });
+    }
+    upload.busy = true; upload.result = null; paint();
+    const certName = upload.cert.name;
+    const m = await checkFormFile(file, certName);
+    if (upload.files.form !== file || upload.stage !== 'form') return;
+    const notFile = m.reason === 'load_failed' || m.reason === 'error';
+    const ok = m.full ? m.full.status === 'valid' : m.match === true;
+    showResult({ ok, open: true, stage: 'form', fails: ok || notFile ? [] : ['form'], full: m.full || null,
+      name: { match: m.match, reason: m.reason, unsure: m.unsure, certName, formName: m.formName || (m.form && m.form.text) } });
   };
 
   paint();
